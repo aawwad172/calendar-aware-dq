@@ -314,7 +314,7 @@ Do not use one pooled F1 as the main number. With 420 corrupted copies against 1
 
 | Method | Grid |
 | --- | --- |
-| Ours | `k_spread` 3, 6, 12; `floor_scale` 0.25, 0.5, 1; `tau_q` 2, 2.5, 3, 4, 5, 6, 8, 10, 15 |
+| Ours | `k_spread` 3, 6, 12; `floor_scale` 0.25, 0.5, 1, 2; `tau_q` 2, 2.5, 3, 4, 5, 6, 8, 10, 15 |
 | B0 | tolerance 1.1, 1.25, 1.5, 2, 3, 5 |
 | B1 | threshold 0.8, 1, 1.25, 1.5, 2, 3 |
 | B2 | limit 2, 2.5, 3, 4, 5, 6, 8, 10, 15; `floor_scale` as ours |

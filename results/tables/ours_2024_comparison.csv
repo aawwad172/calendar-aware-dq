@@ -1,0 +1,11 @@
+measure,starting,tuned
+k_spread,12.0,3.0
+floor_scale,1.0,2.0
+tau_q,5.0,3.0
+paired_f1,0.734923394459,0.774040920716
+paired_f1_without_schema_errors,0.7235201503003361,0.7650084357245482
+false_alarms,2.0,2.0
+months_needing_review,4.0,11.0
+genuine_months,12.0,12.0
+average_precision,0.8689565439311128,0.8839752102191649
+average_precision_without_schema_errors,0.861014516290574,0.8769434047779022

@@ -24,3 +24,10 @@
 | 2026-12-28 | 3 | The 2% level floor uses the rolling center for the rolling spread, and the seasonal expectation for the seasonal spread. | The plan says "the reference value"; each comparison has its own. |
 | 2026-12-28 | 3 | A code not seen up to month t is left out of the scores of month t. | Otherwise a code that first appears later would show up in earlier reports, which is look-ahead. |
 | 2026-12-28 | 3 | `metrics.yaml` has a plain label for each scored metric. | Used for the one-sentence reason in the reports. |
+| 2026-12-28 | 4 | Added 2 to the `floor_scale` grid (0.25, 0.5, 1, 2) for our method and every baseline with floors. Decided before any tuning ran. | Asked for by Ahmad. `p95_fare_amount` had a MAD of 0, so its spread was only the floor. |
+| 2026-12-28 | 4 | Every reported number is saved in `results/tables/`, and the file is named next to the number. | Asked for by Ahmad. |
+| 2026-12-28 | 4 | If setting combinations are still equal after paired F1, false alarms and threshold, the higher average precision wins. | The plan's tie-breaks do not separate `k_spread` and `floor_scale`. |
+| 2026-12-28 | 4 | `remap_code` changes only selected rows that have payment_type 1, and `negative` uses `-abs(fare)`. `drop_days` counts days by pickup date. | Follows the plan's wording; written down so the paper can state it exactly. |
+| 2026-12-28 | 4 | `shift_month` clamps dates that do not exist (31 January becomes 29 February). | This is how the database adds a month. |
+| 2026-12-28 | 4 | Recall is also reported without the genuine months that are already flagged. | A flagged month stays flagged when damaged, so its copies look caught even if the damage was not noticed. |
+| 2026-12-28 | 4 | References are stored and reused between damaged copies of one month. The 2024 reports stayed byte-for-byte the same. | Faster tuning with the same results. |

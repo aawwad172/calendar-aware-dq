@@ -5,6 +5,7 @@ paths:
   manifest: data/manifest.csv
   zones: data/raw/taxi_zone_lookup.csv
   profiles: results/profiles
+  corrupted: results/profiles/corrupted
   reports: results/reports
   tables: results/tables
   figures: results/figures
@@ -42,3 +43,20 @@ detector:
     level_rel: 0.02
 
 seed: 42
+
+# Experiments (PLAN.md sections 6 and 8)
+experiments:
+  workers: 4                  # processes; each one holds a month of trips in memory
+  threads_per_worker: 3
+  intensities: [0.01, 0.10, 0.50]
+  persistent:                 # the same damage six months in a row
+    scenarios: [null_fare_10, km_10, duplicate_10]
+    start: 2025-04
+    end: 2025-09
+  quick:
+    months: 3
+    scenarios: [null_fare_10, km_10, cents_01, duplicate_10, drop_column]
+  grid_ours:
+    k_spread: [3, 6, 12]
+    floor_scale: [0.25, 0.5, 1, 2]
+    tau_q: [2, 2.5, 3, 4, 5, 6, 8, 10, 15]

@@ -50,6 +50,15 @@ This writes one report per month to `results/reports/`. To see every step with i
 
 For now, scoring stops at December 2024. The year 2025 is the final test, so it stays unseen until the settings are fixed.
 
+## Run the experiment
+
+```bash
+.venv/bin/python -m experiments.corrupt      # 840 damaged copies, a few minutes
+.venv/bin/python -m experiments.evaluate     # tune on 2024, under a minute
+```
+
+The first command damages copies of each month in memory, for example by emptying 10% of the fares, and keeps only their profiles. The second measures how many damaged copies are caught and how many good months are flagged by mistake. Add `--quick` to either one for a short trial. Results go to `results/tables/`.
+
 ## Folders
 
 | Path | Contents |

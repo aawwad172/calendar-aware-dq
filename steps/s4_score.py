@@ -89,32 +89,40 @@ def seasonal_errors(past: pd.Series, k_level: int) -> np.ndarray:
     return np.array(errors)
 
 
-def score_metric(value: float, month: str, past: pd.Series, kind: str, detector: dict) -> dict:
+def metric_reference(month: str, past: pd.Series, kind: str, detector: dict) -> dict:
+    """What history says about one metric in one month. Does not look at the month's own value."""
+    past = np.log(past) if kind == "count" else past
+    k_level, k_spread = detector["k_level"], detector["k_spread"]
+    errors = seasonal_errors(past, k_level)
+    return {
+        "center": rolling_center(past, k_level),
+        "spread_r": MAD_TO_STD * mad(past.to_numpy()[-k_spread:]),
+        "expected": seasonal_expected(past, month, k_level),
+        # None when there are too few past errors: the rolling spread is used instead
+        "spread_s": MAD_TO_STD * mad(errors[-k_spread:]) if len(errors) >= detector["n_min"] else None,
+    }
+
+
+def score_metric(value: float, month: str, past: pd.Series, kind: str, detector: dict,
+                 reference: dict | None = None) -> dict:
     """Score one metric. `past` holds its known values in released months before `month`."""
     if np.isnan(value):
         return {"value": value, "status": "no_value"}
     if len(past) < MIN_PAST_VALUES:
         return {"value": value, "status": "not_enough_history"}
+    reference = reference or metric_reference(month, past, kind, detector)
 
     # Counts are compared as logarithms, so equal percentage changes count equally
     to_scale, from_scale = (np.log, np.exp) if kind == "count" else (float, float)
-    x = to_scale(value)
-    past = np.log(past) if kind == "count" else past
-    k_level, k_spread = detector["k_level"], detector["k_spread"]
-
-    center = rolling_center(past, k_level)
-    spread_r = MAD_TO_STD * mad(past.to_numpy()[-k_spread:]) + floor_for(kind, center, detector)
+    x, center, expected = to_scale(value), reference["center"], reference["expected"]
+    spread_r = reference["spread_r"] + floor_for(kind, center, detector)
     z_r = abs(x - center) / spread_r
     result = {"value": value, "status": "scored", "expected_rolling": from_scale(center), "z_r": z_r}
-
-    expected = seasonal_expected(past, month, k_level)
     if expected is None:
         return result | {"seasonal": "seasonal_unavailable", "c": z_r}
-    errors = seasonal_errors(past, k_level)
     spread_s, note = spread_r, "rolling_spread_used"
-    if len(errors) >= detector["n_min"]:
-        spread_s = MAD_TO_STD * mad(errors[-k_spread:]) + floor_for(kind, expected, detector)
-        note = "ok"
+    if reference["spread_s"] is not None:
+        spread_s, note = reference["spread_s"] + floor_for(kind, expected, detector), "ok"
     z_s = abs(x - expected) / spread_s
     return result | {"seasonal": note, "expected_seasonal": from_scale(expected), "z_s": z_s,
                      "c": min(z_r, z_s)}
@@ -131,17 +139,20 @@ def registry_cover(month: str, registry: list[dict]) -> dict[str, str]:
 
 
 def score_month(profile: pd.Series, month: str, history: pd.DataFrame, registry: list[dict],
-                config: dict) -> dict:
+                config: dict, references: dict | None = None) -> dict:
     """Score every metric of one month and the month itself.
 
     `history` holds the profiles of released months. Months from `month` onward are refused.
     The month score is the largest c among metrics that no registry entry covers.
+    `references` is an optional store that is filled on first use. Share it only between calls with
+    the same month, history and window settings, for example many damaged copies of one month.
     """
     check_scoring_allowed(month, config)
     if len(history) and history.index.max() >= month:
         raise ValueError(f"history for {month} contains {history.index.max()}")
     table = fill_absent_codes(pd.concat([history.sort_index(), profile.to_frame(month).T]))
     covered = registry_cover(month, registry)
+    references = {} if references is None else references
 
     rows = {}
     for name in table.columns:
@@ -153,8 +164,10 @@ def score_month(profile: pd.Series, month: str, history: pd.DataFrame, registry:
         if table[name].isna().all():
             continue  # a column that has not existed up to this month
         past = table[name].iloc[:-1].dropna()
+        if name not in references and len(past) >= MIN_PAST_VALUES:
+            references[name] = metric_reference(month, past, info["kind"], config["detector"])
         rows[name] = score_metric(float(table[name].iloc[-1]), month, past, info["kind"],
-                                  config["detector"])
+                                  config["detector"], references.get(name))
         rows[name] |= {"kind": info["kind"], "registry": covered.get(name)}
 
     columns = ["kind", "status", "seasonal", "value", "expected_rolling", "expected_seasonal",

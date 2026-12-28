@@ -11,7 +11,10 @@ The full design is in `PLAN.md`; deviations are in `DECISIONS.md`.
 - Build profiles: `.venv/bin/python -m steps.s3_profile` (delete `results/profiles/*.json` first if the profile code changed)
 - Score and report: `.venv/bin/python -m steps.pipeline`
 - Notebook 1: `.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/1_pipeline.ipynb`
-- Notebook 2 and quick mode: not built yet (stages 4 and 6)
+- Damaged copies: `.venv/bin/python -m experiments.corrupt` (840 copies, cached; add `--quick` for a few)
+- Tune our method on 2024: `.venv/bin/python -m experiments.evaluate` (add `--quick` for 3 months, 5 scenarios)
+- Check C: `.venv/bin/python -m tests.save_results test_check_c check_c`
+- Notebook 2: not built yet (stage 6)
 
 Python comes from pyenv (`.python-version`). Never install Python globally.
 
@@ -27,6 +30,9 @@ Python comes from pyenv (`.python-version`). Never install Python globally.
 - `steps/s5_decide.py` decision, and which months enter the history
 - `steps/s6_report.py` JSON and Markdown report per month
 - `steps/pipeline.py` all steps in time order
+- `experiments/corrupt.py` damage a month in memory, cache only its profile
+- `experiments/evaluate.py` paired F1 and other measures, tuning of our method
+- `experiments/questions_2024.py` answers three questions about the 2024 data
 - `notebooks/1_pipeline.ipynb` runs the pipeline and shows results
 - `tests/` pytest tests, no internet needed
 
@@ -39,7 +45,7 @@ Planned files are listed in `PLAN.md` section 2.
 - Never edit files in `data/raw/`.
 - Describe `total_mismatch` as "total differs from the sum of its parts", never as an error.
 - Tune on 2024 only. Do not retune after seeing 2025.
-- No hand-typed numbers: every result comes from code that ran.
+- No hand-typed numbers: every reported number comes from code and is saved in `results/tables/`. Name the file next to it.
 - The detector (`steps/`) never reads `events.yaml`.
 - Every method gets the same inputs.
 - If a check fails, stop and explain. Do not bend code to make it pass.
@@ -50,5 +56,5 @@ Small plain functions, type hints, short docstrings, settings in YAML, no logic 
 Never name a file `profile.py`.
 
 ## Status
-- Done: stages 0 to 3
-- Next: stage 4 (`corrupt.py`, `evaluate.py`, tune our method on 2024, Check C)
+- Done: stages 0 to 4. Settings are NOT frozen yet.
+- Next: stage 5 (baselines B0 to B3, then freeze and commit the settings)

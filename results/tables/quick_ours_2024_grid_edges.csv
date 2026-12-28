@@ -1,0 +1,4 @@
+setting,chosen,grid,edge
+k_spread,3.0,3 6 12,lowest
+floor_scale,0.25,0.25 0.5 1 2,lowest
+tau_q,8.0,2 2.5 3 4 5 6 8 10 15,no

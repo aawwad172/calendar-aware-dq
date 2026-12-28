@@ -1,0 +1,15 @@
+test,seconds,result
+test_all_840_damaged_profiles_are_cached,0.015,passed
+test_same_damage_twice_gives_identical_profiles[null_fare_10],1.288,passed
+test_same_damage_twice_gives_identical_profiles[km_50],1.249,passed
+test_same_damage_twice_gives_identical_profiles[duplicate_10],1.691,passed
+test_same_damage_twice_gives_identical_profiles[drop_days_10],1.37,passed
+test_same_damage_twice_gives_identical_profiles[swap_50],1.015,passed
+test_same_damage_twice_gives_identical_profiles[rename_column],0.922,passed
+test_share_of_rows_selected_at_10_percent,0.02,passed
+test_drop_days_removes_the_right_number_of_days,0.125,passed
+test_flag_everything_scores_two_thirds,0.029,passed
+test_never_flag_scores_zero,0.028,passed
+test_perfect_method_scores_one,0.05,passed
+test_raw_files_are_unchanged,1.335,passed
+test_2025_copies_cannot_be_scored,0.0,passed
