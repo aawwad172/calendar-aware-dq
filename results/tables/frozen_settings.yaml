@@ -1,0 +1,57 @@
+# Do not edit. 2025 is scored with exactly these settings.
+frozen_on: '2026-12-28'
+tuned_on: 2024-01 to 2024-12
+rule: 'within 0.01 of the best paired F1: fewest reviews, then fewer false alarms,
+  then the higher threshold'
+seed: 42
+same_for_all_settings_of_ours:
+  k_level: 3
+  n_min: 6
+  floors:
+    count: 0.02
+    ratio: 0.001
+    days: 0.1
+    level_abs: 0.01
+    level_rel: 0.02
+  history_policy: reviewed
+methods:
+  ours:
+    start:
+      k_spread: 12
+      floor_scale: 1
+      tau_q: 5
+      tau_w: 2.5
+    chosen:
+      k_spread: 6
+      floor_scale: 1.0
+      tau_q: 4.0
+      tau_w: 2.0
+    old_rule:
+      k_spread: 3
+      floor_scale: 2
+      tau_q: 3
+      tau_w: 1.5
+  B0_rules:
+    start:
+      tolerance: 1.5
+    chosen:
+      tolerance: 2.0
+  B1_knn:
+    start:
+      threshold: 1
+    chosen:
+      threshold: 0.8
+  B2_avh_simplified:
+    start:
+      floor_scale: 1
+      limit: 10
+    chosen:
+      floor_scale: 0.25
+      limit: 4.0
+  B3_prophet:
+    start:
+      floor_scale: 1
+      threshold: 1
+    chosen:
+      floor_scale: 0.5
+      threshold: 3.0
