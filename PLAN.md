@@ -94,6 +94,8 @@ Do not name any file `profile.py`: it clashes with a Python standard library mod
 - Skip files already present with a matching checksum. Retry failed downloads. Write to a temporary name, then rename.
 - **2026 is locked.** Downloading and hashing are allowed. No code may read the contents of `data/holdout/` unless `allow_holdout=True` is passed, and Ahmad must ask for it. Do not look at the 2026 schema either.
 
+- **2025 may not be scored yet.** Until the settings are frozen in Stage 5, months after `last_scored_month` (config setting, 2024-12) may not be scored, decided or reported. The code enforces this. Building their profiles is allowed. After the freeze is committed, the setting moves to 2025-12.
+
 Known facts about these files:
 
 - The airport fee column is `airport_fee` up to January 2023 and `Airport_fee` from February 2023. Lower-case all names.
@@ -139,7 +141,7 @@ DuckDB runs inside Python and reads Parquet directly. Do not load trips into pan
 | count | `rows_per_day` = rows / calendar days in the month |
 | days | `days_missing` = calendar days of the month with no pickups |
 | ratio, nulls | null share of `passenger_count`, `trip_distance`, `fare_amount`, `total_amount`, `payment_type`, `pulocationid`, `dolocationid`, `congestion_surcharge`, `airport_fee`, `cbd_congestion_fee` |
-| ratio, rules | share of rows with: negative fare; negative total; zero distance; drop-off before pickup; pickup outside the file's month; speed over 100 mph (only where duration > 0); zero passengers; pickup zone not in the zone table; drop-off zone not in the zone table; total differing from the sum of its parts by more than 0.01 (treat null or absent parts as 0) |
+| ratio, rules | share of rows with: negative fare; negative total; zero distance; drop-off before pickup; pickup outside the file's month; speed over 100 mph (only where duration > 0); zero passengers; pickup zone not in the zone table; drop-off zone not in the zone table; total differs from the sum of its parts by more than 0.01 (treat null or absent parts as 0; this is normal in TLC data, so never call it an error) |
 | ratio, other | share of pickups from 00:00 to 05:59; exact duplicate share |
 | ratio, codes | share of each code in `vendorid`, `ratecodeid`, `payment_type` |
 | level | median and 95th percentile of `trip_distance`, `fare_amount`, `tip_amount`, `total_amount`, trip duration in minutes |
@@ -222,7 +224,7 @@ Keep all three; the ablation compares them. `never` is known to be risky: in the
 Per month, a JSON file and a short Markdown file: decision, month score, and the 10 highest metrics with observed value, both expectations, `z_R`, `z_S`, `c` and any registry entry. Add one plain sentence giving the reason.
 
 ### pipeline.py
-`run_pipeline(months, config)` processes months **in time order**. When scoring month `t`, only months before `t` may be visible. Profiles may be computed in advance; scoring may not.
+`run_pipeline(months, config)` processes months **in time order**. When scoring month `t`, only months before `t` may be visible. Profiles may be computed in advance; scoring may not. It refuses months after `last_scored_month`.
 
 ### Starting settings
 ```yaml
@@ -340,10 +342,10 @@ Save the choices to `results/tables/frozen_settings.yaml` and commit it **before
 | 0 | Folders, git, `requirements.txt`, configs, `CLAUDE.md`, first `README.md` | Environment installs from scratch; `pytest` runs | Mon 28 Dec |
 | 1 | `s1_load` | 48 files from 2022 to 2025 plus the zone table are present, and the manifest is complete | Mon 28 Dec |
 | 2 | `s2_schema`, `s3_profile` | Check A passes; 48 profiles saved | Tue 29 Dec |
-| 3 | `s4` to `s6`, `pipeline.py`, notebook 1 | Check B passes; notebook 1 runs top to bottom | Tue 29 Dec |
+| 3 | `s4` to `s6`, `pipeline.py`, notebook 1 | Check B passes; notebook 1 runs top to bottom, ending at December 2024 | Tue 29 Dec |
 | 4 | `corrupt.py`, `evaluate.py`, our method tuned on 2024 | Check C passes; 840 corrupted profiles cached | Wed 30 Dec |
 | 5 | B0, B1, B2, then B3 | Every method scored on the same months; settings frozen and committed | Wed 30 Dec |
-| 6 | 2025 results, ablation, figures, notebook 2, final README | Check D passes | Wed 30 Dec |
+| 6 | Set `last_scored_month` to 2025-12, then 2025 results, ablation, figures, notebook 2, final README | Check D passes | Wed 30 Dec |
 | 7 | 2026 run, once | **Only when Ahmad asks** | after stage 6 |
 
 If time runs short, cut in this order: Prophet, ablations 5 and 3, persistent cases. **Never cut B0, B1 or B2.**

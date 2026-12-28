@@ -17,6 +17,7 @@ months:
   history: {start: 2022-01, end: 2023-12}
   tuning: {start: 2024-01, end: 2024-12}
   test: {start: 2025-01, end: 2025-12}
+  last_scored_month: 2024-12  # scoring later months is refused until the settings are frozen (stage 5)
   holdout_start: 2026-01      # LOCKED: from here on, reading needs allow_holdout=True
 
 download:

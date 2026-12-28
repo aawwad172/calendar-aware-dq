@@ -145,6 +145,12 @@ def profiles_table(profiles: dict[str, dict[str, float]]) -> pd.DataFrame:
     """One row per month. A code that did not occur is 0; metrics of absent columns are NaN."""
     table = pd.DataFrame.from_dict(profiles, orient="index").sort_index()
     table.index.name = "month"
+    return fill_absent_codes(table)
+
+
+def fill_absent_codes(table: pd.DataFrame) -> pd.DataFrame:
+    """Set the share of a code to 0 in months where the column exists but the code did not occur."""
+    table = table.copy()
     for column in CODES:
         shares = [c for c in table if c.startswith(f"share_{column}_")]
         if shares:

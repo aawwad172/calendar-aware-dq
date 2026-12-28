@@ -18,3 +18,9 @@
 | 2026-12-28 | 2 | `total_mismatch` allows an extra 0.000001 above 0.01. | Stops computer rounding from counting a gap of exactly 0.01. |
 | 2026-12-28 | 2 | A column with the wrong type family gives empty metrics, like an absent column. | The schema check already quarantines the month; this keeps the profile step from crashing. |
 | 2026-12-28 | 2 | The profile also stores `rows`, not scored. One JSON file per month is the cache; `profiles.parquet` is the combined table. | Needed for Check A, and one file per month lets an interrupted run continue. |
+| 2026-12-28 | 3 | Months after `last_scored_month` (2024-12) cannot be scored, decided or reported until the settings are frozen in stage 5. Notebook 1 ends there too. | Asked for by Ahmad, to keep the test year 2025 unseen. |
+| 2026-12-28 | 3 | `total_mismatch` stays scored and is described as "total differs from the sum of its parts", never as an error. | Asked for by Ahmad. It is common in genuine TLC data. |
+| 2026-12-28 | 3 | The seasonal reference needs x(t-12) and every month of the year-ago window. If one is missing, the metric is `seasonal_unavailable`. | The plan says "unavailable" without saying whether a partly filled window counts. |
+| 2026-12-28 | 3 | The 2% level floor uses the rolling center for the rolling spread, and the seasonal expectation for the seasonal spread. | The plan says "the reference value"; each comparison has its own. |
+| 2026-12-28 | 3 | A code not seen up to month t is left out of the scores of month t. | Otherwise a code that first appears later would show up in earlier reports, which is look-ahead. |
+| 2026-12-28 | 3 | `metrics.yaml` has a plain label for each scored metric. | Used for the one-sentence reason in the reports. |
