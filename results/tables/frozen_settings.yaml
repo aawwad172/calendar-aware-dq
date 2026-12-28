@@ -55,3 +55,9 @@ methods:
     chosen:
       floor_scale: 0.5
       threshold: 3.0
+  B1_yoy:
+    added_on: '2026-12-28'
+    start:
+      threshold: 1
+    chosen:
+      threshold: 0.8
