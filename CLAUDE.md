@@ -38,5 +38,5 @@ Small plain functions, type hints, short docstrings, settings in YAML, no logic 
 Never name a file `profile.py`.
 
 ## Status
-- Done: stage 0
-- Next: stage 1 (`s1_load.py`)
+- Done: stage 0 and stage 1
+- Next: stage 2 (`s2_schema.py`, `s3_profile.py`, Check A)

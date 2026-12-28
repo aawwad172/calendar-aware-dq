@@ -6,3 +6,10 @@
 | 2026-12-28 | 0 | Python 3.13.15 comes from pyenv, chosen by `.python-version`. | Ahmad asked for no global Python install. |
 | 2026-12-28 | 0 | Newest package versions are pinned. Some are newer than the prototype's. | The plan gives the prototype versions as information, not as a requirement. |
 | 2026-12-28 | 0 | Added `pytest.ini`. | Lets tests import `steps` without changing paths in code. |
+| 2026-12-28 | 1 | `month_path` also takes `allow_holdout`. | The plan put the lock only on `list_months`; a direct call could have got around it. |
+| 2026-12-28 | 1 | `download_all` does not fetch 2026. | Stage 1 needs only 2022 to 2025. The 2026 download can be added when Ahmad asks for stage 7. |
+| 2026-12-28 | 1 | The zone table is stored in `data/raw/`. | The plan gives its URL but no folder. |
+| 2026-12-28 | 4 | Check C tests the share of rows selected, not changed. `drop_days` is checked by days removed: `max(1, round(share x days))`. | Approved by Ahmad. `negative` and `remap_code` can select rows whose value stays the same, and 3 of 31 days is 9.7%, outside the old limits. |
+| 2026-12-28 | 3 | All 2022 and 2023 months are trusted history under all three policies, which apply from January 2024. | Approved by Ahmad. The plan did not say how the first months enter the history. |
+| 2026-12-28 | 3 | Each MAD is measured around the median of its own window (`k_spread` values, or past seasonal errors). | Approved by Ahmad. The plan did not say which center to use. |
+| 2026-12-28 | 2 | A fully empty column has type `unknown`: noted in the report, not a schema error, null share still scored. A missing column is still an error. | Approved by Ahmad. An empty column does not show its real type. |
