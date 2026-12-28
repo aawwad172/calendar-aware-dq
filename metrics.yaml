@@ -1,6 +1,7 @@
 # Every profile metric: name, kind, and whether our method scores it.
 # The kind decides the floor and whether a logarithm is taken (count only).
 metrics:
+  rows: {kind: count, scored: false}               # stored for reference; rows_per_day is scored
   rows_per_day: {kind: count, scored: true}
   days_missing: {kind: days, scored: true}
 

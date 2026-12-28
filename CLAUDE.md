@@ -8,6 +8,7 @@ The full design is in `PLAN.md`; deviations are in `DECISIONS.md`.
 - Set up: `pyenv install -s && ~/.pyenv/versions/$(cat .python-version)/bin/python -m venv .venv && .venv/bin/pip install -r requirements.txt`
 - Test: `.venv/bin/pytest`
 - Download data: `.venv/bin/python -m steps.s1_load`
+- Build profiles: `.venv/bin/python -m steps.s3_profile` (delete `results/profiles/*.json` first if the profile code changed)
 - Notebooks and quick mode: not built yet (stages 3 and 4)
 
 Python comes from pyenv (`.python-version`). Never install Python globally.
@@ -18,6 +19,8 @@ Python comes from pyenv (`.python-version`). Never install Python globally.
 - `registry.yaml` known changes, read by the detector
 - `events.yaml` real-event labels, read only by the evaluation
 - `steps/s1_load.py` download files, write `data/manifest.csv`, enforce the 2026 lock
+- `steps/s2_schema.py` column check against 2023, registry loading
+- `steps/s3_profile.py` one month to one row of numbers, cached in `results/profiles/`
 - `tests/` pytest tests, no internet needed
 
 Planned files are listed in `PLAN.md` section 2.
@@ -38,5 +41,5 @@ Small plain functions, type hints, short docstrings, settings in YAML, no logic 
 Never name a file `profile.py`.
 
 ## Status
-- Done: stage 0 and stage 1
-- Next: stage 2 (`s2_schema.py`, `s3_profile.py`, Check A)
+- Done: stages 0, 1 and 2
+- Next: stage 3 (`s4_score.py`, `s5_decide.py`, `s6_report.py`, `pipeline.py`, notebook 1, Check B)

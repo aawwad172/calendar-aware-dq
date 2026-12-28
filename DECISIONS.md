@@ -13,3 +13,8 @@
 | 2026-12-28 | 3 | All 2022 and 2023 months are trusted history under all three policies, which apply from January 2024. | Approved by Ahmad. The plan did not say how the first months enter the history. |
 | 2026-12-28 | 3 | Each MAD is measured around the median of its own window (`k_spread` values, or past seasonal errors). | Approved by Ahmad. The plan did not say which center to use. |
 | 2026-12-28 | 2 | A fully empty column has type `unknown`: noted in the report, not a schema error, null share still scored. A missing column is still an error. | Approved by Ahmad. An empty column does not show its real type. |
+| 2026-12-28 | 2 | Min, max, mean, standard deviation, distinct count and top share are computed in numpy from sorted value counts. Medians and 95th percentiles use `quantile_cont` as planned. | Adding decimals in parallel can change the last digits between runs, which would break Check C (identical profiles). |
+| 2026-12-28 | 2 | `duplicate_share` counts only the extra copies: a row that appears twice counts once. | The plan did not define it. |
+| 2026-12-28 | 2 | `total_mismatch` allows an extra 0.000001 above 0.01. | Stops computer rounding from counting a gap of exactly 0.01. |
+| 2026-12-28 | 2 | A column with the wrong type family gives empty metrics, like an absent column. | The schema check already quarantines the month; this keeps the profile step from crashing. |
+| 2026-12-28 | 2 | The profile also stores `rows`, not scored. One JSON file per month is the cache; `profiles.parquet` is the combined table. | Needed for Check A, and one file per month lets an interrupted run continue. |

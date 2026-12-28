@@ -2,7 +2,7 @@
 
 New York City publishes one file of yellow taxi trips per month. A file can be **damaged** (missing days, wrong units, empty values). It can also look strange for a **genuine** reason (a holiday, a new city fee). This project tells the two apart, so bad files are stopped and good ones are not.
 
-> Work in progress: only the download step exists so far. Results will be added when they have been computed.
+> Work in progress: the download, schema check and profile steps exist so far. Results will be added when they have been computed.
 
 ## How it works
 
@@ -31,6 +31,14 @@ pyenv install -s                 # the version in .python-version, if missing
 ```
 
 This saves the 48 monthly files for 2022 to 2025 and the zone table in `data/raw/`, and lists each file's checksum (a fingerprint that shows whether a file changed) in `data/manifest.csv`. It is safe to run again: unchanged files are skipped.
+
+## Build the profiles
+
+```bash
+.venv/bin/python -m steps.s3_profile
+```
+
+This turns each month into one row of numbers in `results/profiles/`. Months that are already done are skipped.
 
 ## Folders
 
