@@ -63,6 +63,27 @@ def test_knn_separates_a_normal_month_from_a_damaged_one():
     assert score > 1 and cause == "mean_fare_amount"
 
 
+def test_yearly_changes_by_hand():
+    months = list_months("2022-01", "2023-12")
+    history = pd.DataFrame({"rows_per_day": 100.0, "negative_fare": 0.01}, index=months)
+    history.loc["2023-01", ["rows_per_day", "negative_fare"]] = [200.0, 0.03]
+    now, past = baseline_knn.yearly_changes(
+        pd.Series({"rows_per_day": 300.0, "negative_fare": 0.05}), "2024-01", history)
+    assert list(past.index) == list_months("2023-01", "2023-12")  # 2022 has no year-ago month
+    assert past.loc["2023-01"].tolist() == pytest.approx([np.log(2), 0.02])
+    assert past.loc["2023-02"].tolist() == [0, 0]
+    assert now.loc["now"].tolist() == pytest.approx([np.log(1.5), 0.02])
+
+
+def test_yoy_knn_ignores_a_yearly_pattern_but_flags_a_break():
+    rng = np.random.default_rng(0)
+    months = list_months("2022-01", "2023-12")
+    season = [0.10 if m.endswith("-01") else 0.02 for m in months]
+    history = pd.DataFrame({"night_share": season + rng.normal(0, 0.001, 24)}, index=months)
+    assert baseline_knn.score_knn_yoy(pd.Series({"night_share": 0.10}), "2024-01", history, {})[0] < 1
+    assert baseline_knn.score_knn_yoy(pd.Series({"night_share": 0.02}), "2024-01", history, {})[0] > 1
+
+
 def test_avh_by_hand():
     history = pd.DataFrame({"negative_fare": [0.01, 0.02, 0.03, 0.02]}, index=list_months("2023-09", "2023-12"))
     score, metric = score_avh(pd.Series({"negative_fare": 0.05}), "2024-01", history, CONFIG["detector"])

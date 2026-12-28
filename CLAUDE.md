@@ -33,8 +33,8 @@ Python comes from pyenv (`.python-version`). Never install Python globally.
 - `steps/pipeline.py` all steps in time order
 - `experiments/corrupt.py` damage a month in memory, cache only its profile
 - `experiments/evaluate.py` scores, tunes and compares every method
-- `experiments/baseline_rules.py` (rules in `baseline_rules.yaml`), `baseline_knn.py`, `baseline_avh.py`, `baseline_prophet.py`
-- `experiments/freeze.py` write `frozen_settings.yaml` once
+- `experiments/baseline_rules.py` (rules in `baseline_rules.yaml`), `baseline_knn.py` (B1 and B1-yoy), `baseline_avh.py`, `baseline_prophet.py`
+- `experiments/freeze.py` write `frozen_settings.yaml` once; `--add NAME` adds a new method only
 - `experiments/questions_2024.py` answers three questions about the 2024 data
 - `notebooks/1_pipeline.ipynb` runs the pipeline and shows results
 - `tests/` pytest tests, no internet needed

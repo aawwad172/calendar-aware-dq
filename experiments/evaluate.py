@@ -16,7 +16,7 @@ import yaml
 from sklearn.metrics import average_precision_score
 
 from experiments.baseline_avh import score_avh
-from experiments.baseline_knn import score_knn
+from experiments.baseline_knn import score_knn, score_knn_yoy
 from experiments.baseline_prophet import forecast_month, score_prophet
 from experiments.baseline_rules import THRESHOLD, score_rules
 from experiments.corrupt import SCHEMA_CHANGES, experiment_scope, load_copies, scenarios
@@ -151,6 +151,8 @@ def score_method_month(method: str, month: str, names: list[str], settings: list
                     score, metric = score_rules(profile, month, rules_years, setting["tolerance"])
                 elif method == "B1_knn":
                     score, metric = score_knn(profile, history, store)
+                elif method == "B1_yoy":
+                    score, metric = score_knn_yoy(profile, month, history, store)
                 elif method == "B2_avh_simplified":
                     score, metric = score_avh(profile, month, history, changed["detector"])
                 else:

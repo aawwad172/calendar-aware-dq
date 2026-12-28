@@ -77,6 +77,10 @@ experiments:
       start: {threshold: 1}
       threshold: threshold
       grid: {threshold: [0.8, 1, 1.25, 1.5, 2, 3]}
+    B1_yoy:                   # added after the freeze of the other methods, before any 2025 score
+      start: {threshold: 1}
+      threshold: threshold
+      grid: {threshold: [0.8, 1, 1.25, 1.5, 2, 3]}
     B2_avh_simplified:
       start: {floor_scale: 1, limit: 10}
       threshold: limit

@@ -6,6 +6,8 @@ B0_rules:
   tolerance: 2.0
 B1_knn:
   threshold: 0.8
+B1_yoy:
+  threshold: 0.8
 B2_avh_simplified:
   floor_scale: 0.25
   limit: 4.0

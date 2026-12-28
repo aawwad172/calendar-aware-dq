@@ -58,7 +58,7 @@ For now, scoring stops at December 2024. The year 2025 is the final test, so it 
 .venv/bin/python -m experiments.evaluate     # tune and compare all methods on 2024, about a minute
 ```
 
-The first command damages copies of each month in memory, for example by emptying 10% of the fares, and keeps only their profiles. The last one measures, for our method and four others, how many damaged copies are caught and how many good months are flagged by mistake. Add `--quick` to `corrupt` or `evaluate` for a short trial. Results go to `results/tables/`.
+The first command damages copies of each month in memory, for example by emptying 10% of the fares, and keeps only their profiles. The last one measures, for our method and five others, how many damaged copies are caught and how many good months are flagged by mistake. Add `--quick` to `corrupt` or `evaluate` for a short trial. Results go to `results/tables/`.
 
 ## Folders
 

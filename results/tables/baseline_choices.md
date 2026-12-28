@@ -1,6 +1,6 @@
 # Choices the baseline papers or the plan do not specify
 
-All were made before any baseline result was seen. None was changed afterwards.
+All were made before any baseline result was seen, except those of B1-yoy, which was added later. None was changed afterwards.
 
 **All baselines**
 - They do not use our registry of known changes, because it is part of our method.
@@ -31,3 +31,9 @@ All were made before any baseline result was seen. None was changed afterwards.
 - The half-width is half the distance between the two ends of the 95% interval.
 - The floor of a level metric is 2% of the forecast. Trips per day are forecast as logarithms.
 - The starting threshold is 1, which is the edge of the interval when the floor is ignored.
+
+**B1-yoy** (our own variant of B1, not a published method)
+- Added after the 2024 results of all other methods were seen, and before any 2025 month was scored.
+- A past month is used only if its own year-ago month exists. January 2024 therefore has 12 past months to compare with, and December 2024 has 23.
+- A metric is left out if it has no value one year earlier, for this month or for any past month used.
+- As in B1, inputs are scaled to 0-1 on past months, and the distance is divided by the 99th percentile of the past months' own distances.
