@@ -1,0 +1,28 @@
+# Raw trip files: about 3 GB, and s1_load can download them again
+data/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# DuckDB scratch files
+*.duckdb
+*.duckdb.wal
+.tmp/
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# results/ is NOT ignored: the plan requires tables and frozen settings to be committed

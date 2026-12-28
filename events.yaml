@@ -1,0 +1,3 @@
+# Months with a known real-world event. Labels for the EVALUATION ONLY.
+# No file in steps/ may read this.
+months: [2023-09, 2023-11, 2023-12, 2024-02, 2024-11, 2024-12, 2025-01, 2025-07, 2025-11, 2025-12]

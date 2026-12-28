@@ -1,0 +1,58 @@
+# Every profile metric: name, kind, and whether our method scores it.
+# The kind decides the floor and whether a logarithm is taken (count only).
+metrics:
+  rows_per_day: {kind: count, scored: true}
+  days_missing: {kind: days, scored: true}
+
+  # Null shares
+  null_passenger_count: {kind: ratio, scored: true}
+  null_trip_distance: {kind: ratio, scored: true}
+  null_fare_amount: {kind: ratio, scored: true}
+  null_total_amount: {kind: ratio, scored: true}
+  null_payment_type: {kind: ratio, scored: true}
+  null_pulocationid: {kind: ratio, scored: true}
+  null_dolocationid: {kind: ratio, scored: true}
+  null_congestion_surcharge: {kind: ratio, scored: true}
+  null_airport_fee: {kind: ratio, scored: true}
+  null_cbd_congestion_fee: {kind: ratio, scored: true}
+
+  # Share of rows breaking a rule
+  negative_fare: {kind: ratio, scored: true}
+  negative_total: {kind: ratio, scored: true}
+  zero_distance: {kind: ratio, scored: true}
+  dropoff_before_pickup: {kind: ratio, scored: true}
+  pickup_outside_month: {kind: ratio, scored: true}
+  speed_over_100: {kind: ratio, scored: true}
+  zero_passengers: {kind: ratio, scored: true}
+  bad_pickup_zone: {kind: ratio, scored: true}
+  bad_dropoff_zone: {kind: ratio, scored: true}
+  total_mismatch: {kind: ratio, scored: true}
+
+  # Other shares
+  night_share: {kind: ratio, scored: true}
+  duplicate_share: {kind: ratio, scored: true}
+
+  # Typical and high values
+  p50_trip_distance: {kind: level, scored: true}
+  p95_trip_distance: {kind: level, scored: true}
+  p50_fare_amount: {kind: level, scored: true}
+  p95_fare_amount: {kind: level, scored: true}
+  p50_tip_amount: {kind: level, scored: true}
+  p95_tip_amount: {kind: level, scored: true}
+  p50_total_amount: {kind: level, scored: true}
+  p95_total_amount: {kind: level, scored: true}
+  p50_duration_min: {kind: level, scored: true}
+  p95_duration_min: {kind: level, scored: true}
+
+# Families of metrics whose full names depend on the data, matched by prefix.
+prefixes:
+  share_vendorid_: {kind: ratio, scored: true}      # e.g. share_vendorid_7
+  share_ratecodeid_: {kind: ratio, scored: true}
+  share_payment_type_: {kind: ratio, scored: true}
+  # Stored for the k-NN baseline only, one per numeric column
+  min_: {kind: level, scored: false}
+  max_: {kind: level, scored: false}
+  mean_: {kind: level, scored: false}
+  std_: {kind: level, scored: false}
+  distinct_: {kind: count, scored: false}
+  top_share_: {kind: ratio, scored: false}

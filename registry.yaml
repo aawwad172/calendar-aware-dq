@@ -1,0 +1,17 @@
+# Known, dated changes. READ BY THE DETECTOR.
+# Holidays and storms do not belong here: see events.yaml.
+- id: congestion-pricing
+  type: policy
+  start_month: 2025-01
+  end_month: 2025-03          # after 3 months the rolling reference has adapted
+  known_from: 2025-01-05
+  columns: [cbd_congestion_fee]
+  metrics: [null_cbd_congestion_fee, p50_total_amount, p95_total_amount, total_mismatch]
+  evidence: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+- id: vendor-7
+  type: code
+  start_month: 2024-12
+  end_month: 2025-03
+  known_from: 2025-03-18      # data dictionary date, so it applies from the January 2025 file, not December
+  metrics: [share_vendorid_7]
+  evidence: https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf

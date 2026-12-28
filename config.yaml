@@ -1,0 +1,43 @@
+# All settings. Paths are relative to the project root.
+paths:
+  raw: data/raw
+  holdout: data/holdout
+  manifest: data/manifest.csv
+  zones: data/raw/taxi_zone_lookup.csv
+  profiles: results/profiles
+  reports: results/reports
+  tables: results/tables
+  figures: results/figures
+
+urls:
+  trips: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{month}.parquet
+  zones: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+
+months:
+  history: {start: 2022-01, end: 2023-12}
+  tuning: {start: 2024-01, end: 2024-12}
+  test: {start: 2025-01, end: 2025-12}
+  holdout_start: 2026-01      # LOCKED: from here on, reading needs allow_holdout=True
+
+download:
+  workers: 4
+  retries: 4
+  timeout_seconds: 60
+
+# Detector starting settings (PLAN.md section 5)
+detector:
+  k_level: 3
+  k_spread: 12
+  n_min: 6
+  floor_scale: 1.0
+  tau_q: 5.0
+  tau_w: 2.5                  # always tau_q / 2
+  history_policy: reviewed    # reviewed | auto_warn | never
+  floors:
+    count: 0.02
+    ratio: 0.001
+    days: 0.1
+    level_abs: 0.01           # level floor = larger of level_abs and level_rel * reference value
+    level_rel: 0.02
+
+seed: 42
