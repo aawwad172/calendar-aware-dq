@@ -117,8 +117,49 @@ def load_candidates(month: str, names: list[str], config: dict) -> dict[str, tup
     return {GENUINE: (columns, genuine)} | copies
 
 
+def registries(use: str = "full") -> tuple[list[dict], list[dict]]:
+    """The registry for the column check and for the scores. `use`: full, columns_only or none."""
+    registry = load_registry()
+    return {"full": (registry, registry), "columns_only": (registry, []), "none": ([], [])}[use]
+
+
+def score_one(method: str, columns: dict, profile: pd.Series, month: str, history: pd.DataFrame,
+              setting: dict, config: dict, store: dict, registry_use: str = "full") -> dict:
+    """Score one version of one month with one method.
+
+    `store` keeps fitted references between versions of the same month with the same history and
+    window settings. For Prophet it holds the forecasts.
+    """
+    detector_settings = {k: v for k, v in setting.items() if k in config["detector"]}
+    changed = with_detector(config, **detector_settings)
+    if method == "ours":
+        for_columns, for_scores = registries(registry_use)
+        result = score_month(profile, month, history, for_scores, changed, store)
+        schema_ok = check_schema(columns, month, for_columns)["schema_ok"]
+        return {"score": result["score"] if schema_ok else np.inf,
+                "metric": result["worst_metric"] if schema_ok else "columns",
+                "highest_c": result["metrics"]["c"].max(), "metrics": result["metrics"],
+                "schema_ok": schema_ok}
+    check_scoring_allowed(month, config)
+    # Baselines: a missing required column is a quarantine, an extra one is ignored
+    if not set(reference_schema()) <= set(columns):
+        return {"score": np.inf, "metric": "columns"}
+    if method == "B0_rules":
+        years = history.loc[:config["months"]["history"]["end"]]
+        score, metric = score_rules(profile, month, years, setting["tolerance"])
+    elif method == "B1_knn":
+        score, metric = score_knn(profile, history, store)
+    elif method == "B1_yoy":
+        score, metric = score_knn_yoy(profile, month, history, store)
+    elif method == "B2_avh_simplified":
+        score, metric = score_avh(profile, month, history, changed["detector"])
+    else:
+        score, metric = score_prophet(profile, month, history, store, changed["detector"], config["seed"])
+    return {"score": score, "metric": metric}
+
+
 def score_method_month(method: str, month: str, names: list[str], settings: list[dict],
-                       config: dict, keep_metrics: bool = False) -> list[dict]:
+                       config: dict, keep_metrics: bool = False, registry_use: str = "full") -> list[dict]:
     """Score one genuine month and its damaged copies under several settings.
 
     The history is every genuine month before this one. That is what the baselines may use, and
@@ -128,39 +169,16 @@ def score_method_month(method: str, month: str, names: list[str], settings: list
     if config["detector"]["history_policy"] != "reviewed":
         raise ValueError("this shortcut is only right for the reviewed policy")
     history = load_profiles(list_months(config["months"]["history"]["start"], months_before(month, 1)))
-    rules_years = history.loc[:config["months"]["history"]["end"]]
-    registry = load_registry()
     forecasts = forecast_month(month, config) if method == "B3_prophet" else {}
     rows, stores = [], {}
     for setting in settings:
-        changed = with_detector(config, **{k: v for k, v in setting.items() if k in config["detector"]})
-        store = stores.setdefault(setting.get("k_spread"), {})
+        store = stores.setdefault(setting.get("k_spread"), dict(forecasts))
         for name, (columns, profile) in load_candidates_cached(month, tuple(names), config).items():
-            extra = {}
-            if method == "ours":
-                result = score_month(profile, month, history, registry, changed, store)
-                score, metric = result["score"], result["worst_metric"]
-                extra = {"highest_c": result["metrics"]["c"].max()}
-                if keep_metrics:
-                    extra["metrics"] = result["metrics"]
-                schema_ok = check_schema(columns, month, registry)["schema_ok"]
-            else:
-                # Baselines: a missing required column is a quarantine, an extra one is ignored
-                schema_ok = set(reference_schema()) <= set(columns)
-                if method == "B0_rules":
-                    score, metric = score_rules(profile, month, rules_years, setting["tolerance"])
-                elif method == "B1_knn":
-                    score, metric = score_knn(profile, history, store)
-                elif method == "B1_yoy":
-                    score, metric = score_knn_yoy(profile, month, history, store)
-                elif method == "B2_avh_simplified":
-                    score, metric = score_avh(profile, month, history, changed["detector"])
-                else:
-                    score, metric = score_prophet(profile, month, history, forecasts,
-                                                  changed["detector"], config["seed"])
-            rows.append(setting | {"month": month, "scenario": name,
-                                   "score": score if schema_ok else np.inf,
-                                   "metric": metric if schema_ok else "columns"} | extra)
+            result = score_one(method, columns, profile, month, history, setting, config, store, registry_use)
+            kept = {k: result[k] for k in ("score", "metric", "highest_c") if k in result}
+            if keep_metrics:
+                kept["metrics"] = result["metrics"]
+            rows.append(setting | {"month": month, "scenario": name} | kept)
     return rows
 
 

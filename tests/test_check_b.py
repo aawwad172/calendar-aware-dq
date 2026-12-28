@@ -104,7 +104,8 @@ def test_6_reviewed_policy_recovers_after_a_permanent_step_up():
 
 def test_7_months_after_last_scored_month_are_refused():
     config = settings()
-    assert config["months"]["last_scored_month"] == "2024-12"
+    assert config["months"]["last_scored_month"] < "2026-01"  # 2026 is never scored without permission
+    config["months"]["last_scored_month"] = "2024-12"
     table = series("2022-01", "2025-01")
     with pytest.raises(PermissionError):
         score_month(table.loc["2025-01"], "2025-01", table.loc[:"2024-12"], [], config)

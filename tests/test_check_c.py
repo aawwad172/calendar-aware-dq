@@ -1,5 +1,6 @@
 """Check C: the experiment itself. Uses the downloaded files and the cached damaged profiles."""
 
+import copy
 import json
 
 import duckdb
@@ -78,6 +79,9 @@ def test_raw_files_are_unchanged():
 
 
 @pytest.mark.parametrize("method", CONFIG["experiments"]["methods"])
-def test_2025_copies_cannot_be_scored(method):
-    with pytest.raises(PermissionError):
-        score_method_month(method, "2025-01", ["km_10"], score_settings(method, CONFIG), CONFIG)
+def test_months_after_last_scored_month_cannot_be_scored(method):
+    locked = copy.deepcopy(CONFIG)
+    locked["months"]["last_scored_month"] = "2024-12"
+    for config, month in ((locked, "2025-01"), (CONFIG, "2026-01")):
+        with pytest.raises(PermissionError):
+            score_method_month(method, month, ["km_10"], score_settings(method, config), config)

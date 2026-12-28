@@ -72,10 +72,9 @@ def score_prophet(profile: pd.Series, month: str, history: pd.DataFrame, forecas
 
 
 def main() -> None:
-    """Make all 2024 forecasts, several months at a time."""
+    """Make the forecasts of every month that may be scored, several months at a time."""
     config = load_config()
-    period = config["months"]["tuning"]
-    months = list_months(period["start"], period["end"])
+    months = list_months(config["months"]["tuning"]["start"], config["months"]["last_scored_month"])
     print("Note: Prophet advises at least two years of data; January 2024 has exactly 24 months.")
     with ProcessPoolExecutor(config["experiments"]["prophet_workers"]) as pool:
         jobs = {pool.submit(partial(forecast_month, m, config)): m for m in months}

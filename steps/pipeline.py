@@ -1,14 +1,25 @@
 """Run all steps over months in time order."""
 
+import copy
+
 import duckdb
 import pandas as pd
+import yaml
 
-from steps.s1_load import list_months, load_config, month_path
+from steps.s1_load import ROOT, list_months, load_config, month_path
 from steps.s2_schema import check_schema, column_families, load_registry
 from steps.s3_profile import load_profiles
 from steps.s4_score import check_scoring_allowed, score_month
 from steps.s5_decide import decide, release
 from steps.s6_report import write_report
+
+
+def with_frozen_settings(config: dict) -> dict:
+    """The config with the frozen detector settings, chosen on 2024."""
+    path = ROOT / config["paths"]["tables"] / "frozen_settings.yaml"
+    changed = copy.deepcopy(config)
+    changed["detector"] |= yaml.safe_load(path.read_text())["methods"]["ours"]["chosen"]
+    return changed
 
 
 def score_in_order(months: list[str], profiles: pd.DataFrame, schemas: dict[str, dict],
@@ -76,6 +87,6 @@ def summary_table(results: list[dict]) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    config = load_config()
+    config = with_frozen_settings(load_config())
     first, last = config["months"]["tuning"]["start"], config["months"]["last_scored_month"]
     print(summary_table(run_pipeline(list_months(first, last), config)).to_string())

@@ -336,6 +336,12 @@ Save the choices to `results/tables/frozen_settings.yaml` and commit it **before
 4. History policy: `reviewed`, `auto_warn`, `never`.
 5. "Either comparison warns": WARN when just one of `z_R` or `z_S` reaches `tau_w`. Compare alert rates, since this changes only WARN.
 
+**Added on 2026-12-28, before any 2025 month was scored:**
+- The main 2025 table includes ours with the registry, without it, and with the first rule's settings (3 / 2 / 3), and every other method with starting and chosen settings. B1-yoy is an extra method, not a published baseline.
+- Uncertainty: the 12 months are drawn again 2,000 times with a fixed seed. A month and its damaged copies stay together. This gives a 95% range for each paired F1 and for the difference between ours and each other method.
+- Extra test: `km` with distances rounded to 2 decimals. The unrounded `km` stays the main result.
+- Every genuine 2025 month that a method flags is listed with its metric, values, and whether it is an event month.
+
 **`events.yaml`** (evaluation labels only): 2023-09, 2023-11, 2023-12, 2024-02, 2024-11, 2024-12, 2025-01, 2025-07, 2025-11, 2025-12.
 
 **Report honestly.** If a baseline beats our method, say so and show where. Do not retune after seeing 2025. A simple baseline may well win; that is a valid result.

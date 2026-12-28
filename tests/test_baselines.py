@@ -104,9 +104,9 @@ def test_prophet_is_repeatable_and_follows_the_season():
     assert december["forecast"] > forecast(past, "2024-06", "level", 42)["forecast"] + 1
 
 
-def test_prophet_cannot_forecast_2025():
+def test_prophet_cannot_forecast_2026():
     with pytest.raises(PermissionError):
-        forecast_month("2025-01", CONFIG)
+        forecast_month("2026-01", CONFIG)
 
 
 def test_baselines_need_more_than_the_limit_and_ours_needs_the_limit():

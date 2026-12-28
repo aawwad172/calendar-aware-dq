@@ -28,6 +28,8 @@ VALUE_CHANGES = {
     "shift_month": {c: f"{c} + INTERVAL 1 MONTH"
                     for c in ("tpep_pickup_datetime", "tpep_dropoff_datetime")},
 }
+# Extra test, not one of the 35 scenarios: like km, but rounded to 2 decimals as in the real files
+EXTRA_CHANGES = {"km_rounded": {"trip_distance": "round(trip_distance * 1.609344, 2)"}}
 WITH_INTENSITY = [*VALUE_CHANGES, "duplicate", "drop_days"]
 SCHEMA_CHANGES = {"drop_column": "* EXCLUDE (trip_distance)",
                   "rename_column": "* RENAME (trip_distance AS distance)"}
@@ -38,6 +40,12 @@ def scenarios(config: dict) -> dict[str, tuple[str, float | None]]:
     listed = {f"{error}_{round(share * 100):02d}": (error, share)
               for error in WITH_INTENSITY for share in config["experiments"]["intensities"]}
     return listed | {error: (error, None) for error in SCHEMA_CHANGES}
+
+
+def extra_scenarios(config: dict) -> dict[str, tuple[str, float | None]]:
+    """Scenarios of the extra tests, named and described in the same way."""
+    return {f"{error}_{round(share * 100):02d}": (error, share)
+            for error in EXTRA_CHANGES for share in config["experiments"]["intensities"]}
 
 
 def days_to_drop(share: float, month: str) -> int:
@@ -73,7 +81,7 @@ def corrupt(error: str, share: float | None, month: str, seed: int,
     else:
         chosen = selected_rows(share, seed)
         replaced = ", ".join(f"CASE WHEN {chosen} THEN {value} ELSE {column} END AS {column}"
-                             for column, value in VALUE_CHANGES[error].items())
+                             for column, value in (VALUE_CHANGES | EXTRA_CHANGES)[error].items())
         query = f"SELECT * EXCLUDE (file_row_number) REPLACE ({replaced}) FROM original"
     con.execute(f"CREATE OR REPLACE TEMP TABLE damaged AS {query}")
     if chosen is None:
@@ -96,7 +104,7 @@ def copy_path(month: str, scenario: str, config: dict) -> Path:
 
 def build_month(month: str, names: list[str], config: dict) -> int:
     """Build the damaged profiles of one month that are not cached yet. Returns how many."""
-    listed = scenarios(config)
+    listed = scenarios(config) | extra_scenarios(config)
     todo = [n for n in names if not copy_path(month, n, config).exists()]
     if not todo:
         return 0
@@ -128,11 +136,12 @@ def experiment_scope(period: str, config: dict, quick: bool = False) -> tuple[li
 
 def build_all(config: dict, quick: bool = False) -> None:
     """Build every damaged profile of 2024 and 2025, several months at a time."""
+    extra = [] if quick else list(extra_scenarios(config))
     jobs = [(m, *experiment_scope(p, config, quick)[1:])
             for p in (("tuning",) if quick else ("tuning", "test"))
             for m in experiment_scope(p, config, quick)[0]]
     with ProcessPoolExecutor(config["experiments"]["workers"]) as pool:
-        futures = {pool.submit(build_month, m, names, config): m for m, names in jobs}
+        futures = {pool.submit(build_month, m, names + extra, config): m for m, names in jobs}
         for future in as_completed(futures):
             print(f"{futures[future]}: {future.result()} built", flush=True)
 
