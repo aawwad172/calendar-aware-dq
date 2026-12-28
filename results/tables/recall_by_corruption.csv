@@ -1,0 +1,526 @@
+scenario,error,share_of_rows,caught,copies,recall,caught_other_months,other_months,recall_other_months,run
+null_fare_01,null_fare,0.01,12,12,1.0,7.0,7.0,1.0,ours | start
+null_fare_10,null_fare,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+null_fare_50,null_fare,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+km_01,km,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+km_10,km,0.1,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+km_50,km,0.5,6,12,0.5,1.0,7.0,0.14285714285714285,ours | start
+cents_01,cents,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+cents_10,cents,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+cents_50,cents,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+negative_01,negative,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+negative_10,negative,0.1,9,12,0.75,4.0,7.0,0.5714285714285714,ours | start
+negative_50,negative,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+bad_zone_01,bad_zone,0.01,12,12,1.0,7.0,7.0,1.0,ours | start
+bad_zone_10,bad_zone,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+bad_zone_50,bad_zone,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+remap_code_01,remap_code,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+remap_code_10,remap_code,0.1,7,12,0.5833333333333334,2.0,7.0,0.2857142857142857,ours | start
+remap_code_50,remap_code,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+swap_01,swap,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+swap_10,swap,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+swap_50,swap,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+shift_hour_01,shift_hour,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+shift_hour_10,shift_hour,0.1,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+shift_hour_50,shift_hour,0.5,5,12,0.4166666666666667,0.0,7.0,0.0,ours | start
+shift_month_01,shift_month,0.01,12,12,1.0,7.0,7.0,1.0,ours | start
+shift_month_10,shift_month,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+shift_month_50,shift_month,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+duplicate_01,duplicate,0.01,12,12,1.0,7.0,7.0,1.0,ours | start
+duplicate_10,duplicate,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+duplicate_50,duplicate,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+drop_days_01,drop_days,0.01,12,12,1.0,7.0,7.0,1.0,ours | start
+drop_days_10,drop_days,0.1,12,12,1.0,7.0,7.0,1.0,ours | start
+drop_days_50,drop_days,0.5,12,12,1.0,7.0,7.0,1.0,ours | start
+drop_column,drop_column,,12,12,1.0,7.0,7.0,1.0,ours | start
+rename_column,rename_column,,12,12,1.0,7.0,7.0,1.0,ours | start
+null_fare_01,null_fare,0.01,12,12,1.0,7.0,7.0,1.0,ours | chosen
+null_fare_10,null_fare,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+null_fare_50,null_fare,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+km_01,km,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+km_10,km,0.1,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+km_50,km,0.5,11,12,0.9166666666666666,6.0,7.0,0.8571428571428571,ours | chosen
+cents_01,cents,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+cents_10,cents,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+cents_50,cents,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+negative_01,negative,0.01,6,12,0.5,1.0,7.0,0.14285714285714285,ours | chosen
+negative_10,negative,0.1,11,12,0.9166666666666666,7.0,7.0,1.0,ours | chosen
+negative_50,negative,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+bad_zone_01,bad_zone,0.01,12,12,1.0,7.0,7.0,1.0,ours | chosen
+bad_zone_10,bad_zone,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+bad_zone_50,bad_zone,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+remap_code_01,remap_code,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+remap_code_10,remap_code,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+remap_code_50,remap_code,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+swap_01,swap,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+swap_10,swap,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+swap_50,swap,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+shift_hour_01,shift_hour,0.01,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+shift_hour_10,shift_hour,0.1,5,12,0.4166666666666667,0.0,7.0,0.0,ours | chosen
+shift_hour_50,shift_hour,0.5,6,12,0.5,1.0,7.0,0.14285714285714285,ours | chosen
+shift_month_01,shift_month,0.01,12,12,1.0,7.0,7.0,1.0,ours | chosen
+shift_month_10,shift_month,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+shift_month_50,shift_month,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+duplicate_01,duplicate,0.01,12,12,1.0,7.0,7.0,1.0,ours | chosen
+duplicate_10,duplicate,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+duplicate_50,duplicate,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+drop_days_01,drop_days,0.01,12,12,1.0,7.0,7.0,1.0,ours | chosen
+drop_days_10,drop_days,0.1,12,12,1.0,7.0,7.0,1.0,ours | chosen
+drop_days_50,drop_days,0.5,12,12,1.0,7.0,7.0,1.0,ours | chosen
+drop_column,drop_column,,12,12,1.0,7.0,7.0,1.0,ours | chosen
+rename_column,rename_column,,12,12,1.0,7.0,7.0,1.0,ours | chosen
+null_fare_01,null_fare,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+null_fare_10,null_fare,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+null_fare_50,null_fare,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+km_01,km,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+km_10,km,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+km_50,km,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+cents_01,cents,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+cents_10,cents,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+cents_50,cents,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+negative_01,negative,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+negative_10,negative,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+negative_50,negative,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+bad_zone_01,bad_zone,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+bad_zone_10,bad_zone,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+bad_zone_50,bad_zone,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+remap_code_01,remap_code,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+remap_code_10,remap_code,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+remap_code_50,remap_code,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+swap_01,swap,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+swap_10,swap,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+swap_50,swap,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+shift_hour_01,shift_hour,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+shift_hour_10,shift_hour,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+shift_hour_50,shift_hour,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+shift_month_01,shift_month,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+shift_month_10,shift_month,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+shift_month_50,shift_month,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+duplicate_01,duplicate,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+duplicate_10,duplicate,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+duplicate_50,duplicate,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+drop_days_01,drop_days,0.01,12,12,1.0,,,,"ours | chosen, no registry"
+drop_days_10,drop_days,0.1,12,12,1.0,,,,"ours | chosen, no registry"
+drop_days_50,drop_days,0.5,12,12,1.0,,,,"ours | chosen, no registry"
+drop_column,drop_column,,12,12,1.0,,,,"ours | chosen, no registry"
+rename_column,rename_column,,12,12,1.0,,,,"ours | chosen, no registry"
+null_fare_01,null_fare,0.01,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+null_fare_10,null_fare,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+null_fare_50,null_fare,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+km_01,km,0.01,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+km_10,km,0.1,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+km_50,km,0.5,11,12,0.9166666666666666,5.0,6.0,0.8333333333333334,"ours | chosen, registry for columns only"
+cents_01,cents,0.01,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+cents_10,cents,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+cents_50,cents,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+negative_01,negative,0.01,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+negative_10,negative,0.1,11,12,0.9166666666666666,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+negative_50,negative,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+bad_zone_01,bad_zone,0.01,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+bad_zone_10,bad_zone,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+bad_zone_50,bad_zone,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+remap_code_01,remap_code,0.01,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+remap_code_10,remap_code,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+remap_code_50,remap_code,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+swap_01,swap,0.01,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+swap_10,swap,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+swap_50,swap,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+shift_hour_01,shift_hour,0.01,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+shift_hour_10,shift_hour,0.1,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+shift_hour_50,shift_hour,0.5,6,12,0.5,0.0,6.0,0.0,"ours | chosen, registry for columns only"
+shift_month_01,shift_month,0.01,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+shift_month_10,shift_month,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+shift_month_50,shift_month,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+duplicate_01,duplicate,0.01,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+duplicate_10,duplicate,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+duplicate_50,duplicate,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+drop_days_01,drop_days,0.01,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+drop_days_10,drop_days,0.1,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+drop_days_50,drop_days,0.5,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+drop_column,drop_column,,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+rename_column,rename_column,,12,12,1.0,6.0,6.0,1.0,"ours | chosen, registry for columns only"
+null_fare_01,null_fare,0.01,12,12,1.0,8.0,8.0,1.0,ours | old rule
+null_fare_10,null_fare,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+null_fare_50,null_fare,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+km_01,km,0.01,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+km_10,km,0.1,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+km_50,km,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+cents_01,cents,0.01,5,12,0.4166666666666667,1.0,8.0,0.125,ours | old rule
+cents_10,cents,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+cents_50,cents,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+negative_01,negative,0.01,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+negative_10,negative,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+negative_50,negative,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+bad_zone_01,bad_zone,0.01,12,12,1.0,8.0,8.0,1.0,ours | old rule
+bad_zone_10,bad_zone,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+bad_zone_50,bad_zone,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+remap_code_01,remap_code,0.01,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+remap_code_10,remap_code,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+remap_code_50,remap_code,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+swap_01,swap,0.01,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+swap_10,swap,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+swap_50,swap,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+shift_hour_01,shift_hour,0.01,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+shift_hour_10,shift_hour,0.1,4,12,0.3333333333333333,0.0,8.0,0.0,ours | old rule
+shift_hour_50,shift_hour,0.5,7,12,0.5833333333333334,3.0,8.0,0.375,ours | old rule
+shift_month_01,shift_month,0.01,12,12,1.0,8.0,8.0,1.0,ours | old rule
+shift_month_10,shift_month,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+shift_month_50,shift_month,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+duplicate_01,duplicate,0.01,12,12,1.0,8.0,8.0,1.0,ours | old rule
+duplicate_10,duplicate,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+duplicate_50,duplicate,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+drop_days_01,drop_days,0.01,12,12,1.0,8.0,8.0,1.0,ours | old rule
+drop_days_10,drop_days,0.1,12,12,1.0,8.0,8.0,1.0,ours | old rule
+drop_days_50,drop_days,0.5,12,12,1.0,8.0,8.0,1.0,ours | old rule
+drop_column,drop_column,,12,12,1.0,8.0,8.0,1.0,ours | old rule
+rename_column,rename_column,,12,12,1.0,8.0,8.0,1.0,ours | old rule
+null_fare_01,null_fare,0.01,12,12,1.0,,,,B0_rules | start
+null_fare_10,null_fare,0.1,12,12,1.0,,,,B0_rules | start
+null_fare_50,null_fare,0.5,12,12,1.0,,,,B0_rules | start
+km_01,km,0.01,12,12,1.0,,,,B0_rules | start
+km_10,km,0.1,12,12,1.0,,,,B0_rules | start
+km_50,km,0.5,12,12,1.0,,,,B0_rules | start
+cents_01,cents,0.01,12,12,1.0,,,,B0_rules | start
+cents_10,cents,0.1,12,12,1.0,,,,B0_rules | start
+cents_50,cents,0.5,12,12,1.0,,,,B0_rules | start
+negative_01,negative,0.01,12,12,1.0,,,,B0_rules | start
+negative_10,negative,0.1,12,12,1.0,,,,B0_rules | start
+negative_50,negative,0.5,12,12,1.0,,,,B0_rules | start
+bad_zone_01,bad_zone,0.01,12,12,1.0,,,,B0_rules | start
+bad_zone_10,bad_zone,0.1,12,12,1.0,,,,B0_rules | start
+bad_zone_50,bad_zone,0.5,12,12,1.0,,,,B0_rules | start
+remap_code_01,remap_code,0.01,12,12,1.0,,,,B0_rules | start
+remap_code_10,remap_code,0.1,12,12,1.0,,,,B0_rules | start
+remap_code_50,remap_code,0.5,12,12,1.0,,,,B0_rules | start
+swap_01,swap,0.01,12,12,1.0,,,,B0_rules | start
+swap_10,swap,0.1,12,12,1.0,,,,B0_rules | start
+swap_50,swap,0.5,12,12,1.0,,,,B0_rules | start
+shift_hour_01,shift_hour,0.01,12,12,1.0,,,,B0_rules | start
+shift_hour_10,shift_hour,0.1,12,12,1.0,,,,B0_rules | start
+shift_hour_50,shift_hour,0.5,12,12,1.0,,,,B0_rules | start
+shift_month_01,shift_month,0.01,12,12,1.0,,,,B0_rules | start
+shift_month_10,shift_month,0.1,12,12,1.0,,,,B0_rules | start
+shift_month_50,shift_month,0.5,12,12,1.0,,,,B0_rules | start
+duplicate_01,duplicate,0.01,12,12,1.0,,,,B0_rules | start
+duplicate_10,duplicate,0.1,12,12,1.0,,,,B0_rules | start
+duplicate_50,duplicate,0.5,12,12,1.0,,,,B0_rules | start
+drop_days_01,drop_days,0.01,12,12,1.0,,,,B0_rules | start
+drop_days_10,drop_days,0.1,12,12,1.0,,,,B0_rules | start
+drop_days_50,drop_days,0.5,12,12,1.0,,,,B0_rules | start
+drop_column,drop_column,,12,12,1.0,,,,B0_rules | start
+rename_column,rename_column,,12,12,1.0,,,,B0_rules | start
+null_fare_01,null_fare,0.01,12,12,1.0,,,,B0_rules | chosen
+null_fare_10,null_fare,0.1,12,12,1.0,,,,B0_rules | chosen
+null_fare_50,null_fare,0.5,12,12,1.0,,,,B0_rules | chosen
+km_01,km,0.01,12,12,1.0,,,,B0_rules | chosen
+km_10,km,0.1,12,12,1.0,,,,B0_rules | chosen
+km_50,km,0.5,12,12,1.0,,,,B0_rules | chosen
+cents_01,cents,0.01,12,12,1.0,,,,B0_rules | chosen
+cents_10,cents,0.1,12,12,1.0,,,,B0_rules | chosen
+cents_50,cents,0.5,12,12,1.0,,,,B0_rules | chosen
+negative_01,negative,0.01,12,12,1.0,,,,B0_rules | chosen
+negative_10,negative,0.1,12,12,1.0,,,,B0_rules | chosen
+negative_50,negative,0.5,12,12,1.0,,,,B0_rules | chosen
+bad_zone_01,bad_zone,0.01,12,12,1.0,,,,B0_rules | chosen
+bad_zone_10,bad_zone,0.1,12,12,1.0,,,,B0_rules | chosen
+bad_zone_50,bad_zone,0.5,12,12,1.0,,,,B0_rules | chosen
+remap_code_01,remap_code,0.01,12,12,1.0,,,,B0_rules | chosen
+remap_code_10,remap_code,0.1,12,12,1.0,,,,B0_rules | chosen
+remap_code_50,remap_code,0.5,12,12,1.0,,,,B0_rules | chosen
+swap_01,swap,0.01,12,12,1.0,,,,B0_rules | chosen
+swap_10,swap,0.1,12,12,1.0,,,,B0_rules | chosen
+swap_50,swap,0.5,12,12,1.0,,,,B0_rules | chosen
+shift_hour_01,shift_hour,0.01,12,12,1.0,,,,B0_rules | chosen
+shift_hour_10,shift_hour,0.1,12,12,1.0,,,,B0_rules | chosen
+shift_hour_50,shift_hour,0.5,12,12,1.0,,,,B0_rules | chosen
+shift_month_01,shift_month,0.01,12,12,1.0,,,,B0_rules | chosen
+shift_month_10,shift_month,0.1,12,12,1.0,,,,B0_rules | chosen
+shift_month_50,shift_month,0.5,12,12,1.0,,,,B0_rules | chosen
+duplicate_01,duplicate,0.01,12,12,1.0,,,,B0_rules | chosen
+duplicate_10,duplicate,0.1,12,12,1.0,,,,B0_rules | chosen
+duplicate_50,duplicate,0.5,12,12,1.0,,,,B0_rules | chosen
+drop_days_01,drop_days,0.01,12,12,1.0,,,,B0_rules | chosen
+drop_days_10,drop_days,0.1,12,12,1.0,,,,B0_rules | chosen
+drop_days_50,drop_days,0.5,12,12,1.0,,,,B0_rules | chosen
+drop_column,drop_column,,12,12,1.0,,,,B0_rules | chosen
+rename_column,rename_column,,12,12,1.0,,,,B0_rules | chosen
+null_fare_01,null_fare,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+null_fare_10,null_fare,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+null_fare_50,null_fare,0.5,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+km_01,km,0.01,8,12,0.6666666666666666,5.0,9.0,0.5555555555555556,B1_knn | start
+km_10,km,0.1,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+km_50,km,0.5,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+cents_01,cents,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+cents_10,cents,0.1,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+cents_50,cents,0.5,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+negative_01,negative,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+negative_10,negative,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+negative_50,negative,0.5,4,12,0.3333333333333333,1.0,9.0,0.1111111111111111,B1_knn | start
+bad_zone_01,bad_zone,0.01,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+bad_zone_10,bad_zone,0.1,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+bad_zone_50,bad_zone,0.5,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+remap_code_01,remap_code,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+remap_code_10,remap_code,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+remap_code_50,remap_code,0.5,6,12,0.5,3.0,9.0,0.3333333333333333,B1_knn | start
+swap_01,swap,0.01,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+swap_10,swap,0.1,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+swap_50,swap,0.5,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+shift_hour_01,shift_hour,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+shift_hour_10,shift_hour,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+shift_hour_50,shift_hour,0.5,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+shift_month_01,shift_month,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+shift_month_10,shift_month,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+shift_month_50,shift_month,0.5,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+duplicate_01,duplicate,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+duplicate_10,duplicate,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+duplicate_50,duplicate,0.5,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+drop_days_01,drop_days,0.01,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+drop_days_10,drop_days,0.1,3,12,0.25,0.0,9.0,0.0,B1_knn | start
+drop_days_50,drop_days,0.5,2,12,0.16666666666666666,2.0,9.0,0.2222222222222222,B1_knn | start
+drop_column,drop_column,,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+rename_column,rename_column,,12,12,1.0,9.0,9.0,1.0,B1_knn | start
+null_fare_01,null_fare,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+null_fare_10,null_fare,0.1,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+null_fare_50,null_fare,0.5,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+km_01,km,0.01,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+km_10,km,0.1,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+km_50,km,0.5,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+cents_01,cents,0.01,8,12,0.6666666666666666,2.0,6.0,0.3333333333333333,B1_knn | chosen
+cents_10,cents,0.1,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+cents_50,cents,0.5,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+negative_01,negative,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+negative_10,negative,0.1,7,12,0.5833333333333334,1.0,6.0,0.16666666666666666,B1_knn | chosen
+negative_50,negative,0.5,9,12,0.75,3.0,6.0,0.5,B1_knn | chosen
+bad_zone_01,bad_zone,0.01,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+bad_zone_10,bad_zone,0.1,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+bad_zone_50,bad_zone,0.5,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+remap_code_01,remap_code,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+remap_code_10,remap_code,0.1,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+remap_code_50,remap_code,0.5,10,12,0.8333333333333334,4.0,6.0,0.6666666666666666,B1_knn | chosen
+swap_01,swap,0.01,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+swap_10,swap,0.1,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+swap_50,swap,0.5,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+shift_hour_01,shift_hour,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+shift_hour_10,shift_hour,0.1,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+shift_hour_50,shift_hour,0.5,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+shift_month_01,shift_month,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+shift_month_10,shift_month,0.1,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+shift_month_50,shift_month,0.5,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+duplicate_01,duplicate,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+duplicate_10,duplicate,0.1,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+duplicate_50,duplicate,0.5,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+drop_days_01,drop_days,0.01,6,12,0.5,0.0,6.0,0.0,B1_knn | chosen
+drop_days_10,drop_days,0.1,7,12,0.5833333333333334,1.0,6.0,0.16666666666666666,B1_knn | chosen
+drop_days_50,drop_days,0.5,5,12,0.4166666666666667,2.0,6.0,0.3333333333333333,B1_knn | chosen
+drop_column,drop_column,,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+rename_column,rename_column,,12,12,1.0,6.0,6.0,1.0,B1_knn | chosen
+null_fare_01,null_fare,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+null_fare_10,null_fare,0.1,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+null_fare_50,null_fare,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+km_01,km,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+km_10,km,0.1,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+km_50,km,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+cents_01,cents,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+cents_10,cents,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+cents_50,cents,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+negative_01,negative,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+negative_10,negative,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+negative_50,negative,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+bad_zone_01,bad_zone,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+bad_zone_10,bad_zone,0.1,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+bad_zone_50,bad_zone,0.5,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+remap_code_01,remap_code,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+remap_code_10,remap_code,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+remap_code_50,remap_code,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+swap_01,swap,0.01,9,12,0.75,1.0,4.0,0.25,B1_yoy | start
+swap_10,swap,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+swap_50,swap,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+shift_hour_01,shift_hour,0.01,8,12,0.6666666666666666,0.0,4.0,0.0,B1_yoy | start
+shift_hour_10,shift_hour,0.1,9,12,0.75,1.0,4.0,0.25,B1_yoy | start
+shift_hour_50,shift_hour,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+shift_month_01,shift_month,0.01,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+shift_month_10,shift_month,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+shift_month_50,shift_month,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+duplicate_01,duplicate,0.01,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+duplicate_10,duplicate,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+duplicate_50,duplicate,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+drop_days_01,drop_days,0.01,11,12,0.9166666666666666,3.0,4.0,0.75,B1_yoy | start
+drop_days_10,drop_days,0.1,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+drop_days_50,drop_days,0.5,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+drop_column,drop_column,,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+rename_column,rename_column,,12,12,1.0,4.0,4.0,1.0,B1_yoy | start
+null_fare_01,null_fare,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+null_fare_10,null_fare,0.1,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+null_fare_50,null_fare,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+km_01,km,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+km_10,km,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+km_50,km,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+cents_01,cents,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+cents_10,cents,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+cents_50,cents,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+negative_01,negative,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+negative_10,negative,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+negative_50,negative,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+bad_zone_01,bad_zone,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+bad_zone_10,bad_zone,0.1,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+bad_zone_50,bad_zone,0.5,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+remap_code_01,remap_code,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+remap_code_10,remap_code,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+remap_code_50,remap_code,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+swap_01,swap,0.01,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+swap_10,swap,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+swap_50,swap,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+shift_hour_01,shift_hour,0.01,11,12,0.9166666666666666,0.0,1.0,0.0,B1_yoy | chosen
+shift_hour_10,shift_hour,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+shift_hour_50,shift_hour,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+shift_month_01,shift_month,0.01,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+shift_month_10,shift_month,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+shift_month_50,shift_month,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+duplicate_01,duplicate,0.01,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+duplicate_10,duplicate,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+duplicate_50,duplicate,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+drop_days_01,drop_days,0.01,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+drop_days_10,drop_days,0.1,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+drop_days_50,drop_days,0.5,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+drop_column,drop_column,,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+rename_column,rename_column,,12,12,1.0,1.0,1.0,1.0,B1_yoy | chosen
+null_fare_01,null_fare,0.01,5,12,0.4166666666666667,5.0,12.0,0.4166666666666667,B2_avh_simplified | start
+null_fare_10,null_fare,0.1,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+null_fare_50,null_fare,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+km_01,km,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+km_10,km,0.1,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+km_50,km,0.5,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+cents_01,cents,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+cents_10,cents,0.1,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+cents_50,cents,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+negative_01,negative,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+negative_10,negative,0.1,5,12,0.4166666666666667,5.0,12.0,0.4166666666666667,B2_avh_simplified | start
+negative_50,negative,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+bad_zone_01,bad_zone,0.01,5,12,0.4166666666666667,5.0,12.0,0.4166666666666667,B2_avh_simplified | start
+bad_zone_10,bad_zone,0.1,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+bad_zone_50,bad_zone,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+remap_code_01,remap_code,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+remap_code_10,remap_code,0.1,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+remap_code_50,remap_code,0.5,6,12,0.5,6.0,12.0,0.5,B2_avh_simplified | start
+swap_01,swap,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+swap_10,swap,0.1,1,12,0.08333333333333333,1.0,12.0,0.08333333333333333,B2_avh_simplified | start
+swap_50,swap,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+shift_hour_01,shift_hour,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+shift_hour_10,shift_hour,0.1,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+shift_hour_50,shift_hour,0.5,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+shift_month_01,shift_month,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+shift_month_10,shift_month,0.1,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+shift_month_50,shift_month,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+duplicate_01,duplicate,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+duplicate_10,duplicate,0.1,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+duplicate_50,duplicate,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+drop_days_01,drop_days,0.01,0,12,0.0,0.0,12.0,0.0,B2_avh_simplified | start
+drop_days_10,drop_days,0.1,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+drop_days_50,drop_days,0.5,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+drop_column,drop_column,,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+rename_column,rename_column,,12,12,1.0,12.0,12.0,1.0,B2_avh_simplified | start
+null_fare_01,null_fare,0.01,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+null_fare_10,null_fare,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+null_fare_50,null_fare,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+km_01,km,0.01,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+km_10,km,0.1,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+km_50,km,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+cents_01,cents,0.01,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+cents_10,cents,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+cents_50,cents,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+negative_01,negative,0.01,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+negative_10,negative,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+negative_50,negative,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+bad_zone_01,bad_zone,0.01,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+bad_zone_10,bad_zone,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+bad_zone_50,bad_zone,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+remap_code_01,remap_code,0.01,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+remap_code_10,remap_code,0.1,7,12,0.5833333333333334,1.0,6.0,0.16666666666666666,B2_avh_simplified | chosen
+remap_code_50,remap_code,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+swap_01,swap,0.01,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+swap_10,swap,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+swap_50,swap,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+shift_hour_01,shift_hour,0.01,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+shift_hour_10,shift_hour,0.1,6,12,0.5,0.0,6.0,0.0,B2_avh_simplified | chosen
+shift_hour_50,shift_hour,0.5,11,12,0.9166666666666666,5.0,6.0,0.8333333333333334,B2_avh_simplified | chosen
+shift_month_01,shift_month,0.01,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+shift_month_10,shift_month,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+shift_month_50,shift_month,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+duplicate_01,duplicate,0.01,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+duplicate_10,duplicate,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+duplicate_50,duplicate,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+drop_days_01,drop_days,0.01,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+drop_days_10,drop_days,0.1,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+drop_days_50,drop_days,0.5,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+drop_column,drop_column,,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+rename_column,rename_column,,12,12,1.0,6.0,6.0,1.0,B2_avh_simplified | chosen
+null_fare_01,null_fare,0.01,12,12,1.0,,,,B3_prophet | start
+null_fare_10,null_fare,0.1,12,12,1.0,,,,B3_prophet | start
+null_fare_50,null_fare,0.5,12,12,1.0,,,,B3_prophet | start
+km_01,km,0.01,12,12,1.0,,,,B3_prophet | start
+km_10,km,0.1,12,12,1.0,,,,B3_prophet | start
+km_50,km,0.5,12,12,1.0,,,,B3_prophet | start
+cents_01,cents,0.01,12,12,1.0,,,,B3_prophet | start
+cents_10,cents,0.1,12,12,1.0,,,,B3_prophet | start
+cents_50,cents,0.5,12,12,1.0,,,,B3_prophet | start
+negative_01,negative,0.01,12,12,1.0,,,,B3_prophet | start
+negative_10,negative,0.1,12,12,1.0,,,,B3_prophet | start
+negative_50,negative,0.5,12,12,1.0,,,,B3_prophet | start
+bad_zone_01,bad_zone,0.01,12,12,1.0,,,,B3_prophet | start
+bad_zone_10,bad_zone,0.1,12,12,1.0,,,,B3_prophet | start
+bad_zone_50,bad_zone,0.5,12,12,1.0,,,,B3_prophet | start
+remap_code_01,remap_code,0.01,12,12,1.0,,,,B3_prophet | start
+remap_code_10,remap_code,0.1,12,12,1.0,,,,B3_prophet | start
+remap_code_50,remap_code,0.5,12,12,1.0,,,,B3_prophet | start
+swap_01,swap,0.01,12,12,1.0,,,,B3_prophet | start
+swap_10,swap,0.1,12,12,1.0,,,,B3_prophet | start
+swap_50,swap,0.5,12,12,1.0,,,,B3_prophet | start
+shift_hour_01,shift_hour,0.01,12,12,1.0,,,,B3_prophet | start
+shift_hour_10,shift_hour,0.1,12,12,1.0,,,,B3_prophet | start
+shift_hour_50,shift_hour,0.5,12,12,1.0,,,,B3_prophet | start
+shift_month_01,shift_month,0.01,12,12,1.0,,,,B3_prophet | start
+shift_month_10,shift_month,0.1,12,12,1.0,,,,B3_prophet | start
+shift_month_50,shift_month,0.5,12,12,1.0,,,,B3_prophet | start
+duplicate_01,duplicate,0.01,12,12,1.0,,,,B3_prophet | start
+duplicate_10,duplicate,0.1,12,12,1.0,,,,B3_prophet | start
+duplicate_50,duplicate,0.5,12,12,1.0,,,,B3_prophet | start
+drop_days_01,drop_days,0.01,12,12,1.0,,,,B3_prophet | start
+drop_days_10,drop_days,0.1,12,12,1.0,,,,B3_prophet | start
+drop_days_50,drop_days,0.5,12,12,1.0,,,,B3_prophet | start
+drop_column,drop_column,,12,12,1.0,,,,B3_prophet | start
+rename_column,rename_column,,12,12,1.0,,,,B3_prophet | start
+null_fare_01,null_fare,0.01,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+null_fare_10,null_fare,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+null_fare_50,null_fare,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+km_01,km,0.01,7,12,0.5833333333333334,0.0,5.0,0.0,B3_prophet | chosen
+km_10,km,0.1,9,12,0.75,2.0,5.0,0.4,B3_prophet | chosen
+km_50,km,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+cents_01,cents,0.01,7,12,0.5833333333333334,0.0,5.0,0.0,B3_prophet | chosen
+cents_10,cents,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+cents_50,cents,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+negative_01,negative,0.01,7,12,0.5833333333333334,0.0,5.0,0.0,B3_prophet | chosen
+negative_10,negative,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+negative_50,negative,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+bad_zone_01,bad_zone,0.01,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+bad_zone_10,bad_zone,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+bad_zone_50,bad_zone,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+remap_code_01,remap_code,0.01,8,12,0.6666666666666666,1.0,5.0,0.2,B3_prophet | chosen
+remap_code_10,remap_code,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+remap_code_50,remap_code,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+swap_01,swap,0.01,7,12,0.5833333333333334,0.0,5.0,0.0,B3_prophet | chosen
+swap_10,swap,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+swap_50,swap,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+shift_hour_01,shift_hour,0.01,7,12,0.5833333333333334,0.0,5.0,0.0,B3_prophet | chosen
+shift_hour_10,shift_hour,0.1,7,12,0.5833333333333334,0.0,5.0,0.0,B3_prophet | chosen
+shift_hour_50,shift_hour,0.5,9,12,0.75,2.0,5.0,0.4,B3_prophet | chosen
+shift_month_01,shift_month,0.01,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+shift_month_10,shift_month,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+shift_month_50,shift_month,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+duplicate_01,duplicate,0.01,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+duplicate_10,duplicate,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+duplicate_50,duplicate,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+drop_days_01,drop_days,0.01,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+drop_days_10,drop_days,0.1,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+drop_days_50,drop_days,0.5,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+drop_column,drop_column,,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen
+rename_column,rename_column,,12,12,1.0,5.0,5.0,1.0,B3_prophet | chosen

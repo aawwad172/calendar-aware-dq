@@ -1,0 +1,6 @@
+check,passed,detail
+notebook 1_pipeline runs in a fresh environment,True,7 cells
+notebook 2_experiments runs in a fresh environment,True,12 cells
+"tables, reports and figures are identical after the rerun",True,115 files
+README result blocks match results/tables,True,5 blocks
+no 2026 file was downloaded or opened,True,0 files

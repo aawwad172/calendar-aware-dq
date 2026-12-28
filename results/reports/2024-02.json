@@ -1,12 +1,12 @@
 {
  "month": "2024-02",
- "decision": "QUARANTINE",
- "month_score": 6.462709482401935,
+ "decision": "WARN",
+ "month_score": 3.8092197629576927,
  "worst_metric": "p95_fare_amount",
  "reason": "The value of '95th percentile of fare_amount' is 56.90, while recent months suggest 67.40 and last year suggests 75.80.",
  "thresholds": {
-  "warn": 2.5,
-  "quarantine": 5.0
+  "warn": 2.0,
+  "quarantine": 4.0
  },
  "needed_review": true,
  "entered_history": true,
@@ -27,9 +27,22 @@
    "value": 56.9,
    "expected_rolling": 67.4,
    "expected_seasonal": 75.80000000000001,
-   "z_r": 7.789317507418402,
+   "z_r": 3.8092197629576927,
    "z_s": 6.462709482401935,
-   "c": 6.462709482401935,
+   "c": 3.8092197629576927,
+   "registry": null
+  },
+  {
+   "metric": "p50_fare_amount",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 12.8,
+   "expected_rolling": 14.2,
+   "expected_seasonal": 15.0,
+   "z_r": 4.929577464788728,
+   "z_s": 2.112743685777393,
+   "c": 2.112743685777393,
    "registry": null
   },
   {
@@ -46,6 +59,19 @@
    "registry": null
   },
   {
+   "metric": "p95_total_amount",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 77.37,
+   "expected_rolling": 82.69,
+   "expected_seasonal": 89.48,
+   "z_r": 1.8210303677351696,
+   "z_s": 4.507601319599363,
+   "c": 1.8210303677351696,
+   "registry": null
+  },
+  {
    "metric": "null_passenger_count",
    "kind": "ratio",
    "status": "scored",
@@ -53,9 +79,9 @@
    "value": 0.061715177192150625,
    "expected_rolling": 0.04727817085741733,
    "expected_seasonal": 0.03644000244887614,
-   "z_r": 1.8430579835808099,
-   "z_s": 2.8016073389393763,
-   "c": 1.8430579835808099,
+   "z_r": 1.7898490778143474,
+   "z_s": 3.9974023350696553,
+   "c": 1.7898490778143474,
    "registry": null
   },
   {
@@ -66,9 +92,9 @@
    "value": 0.061715177192150625,
    "expected_rolling": 0.04727817085741733,
    "expected_seasonal": 0.03644000244887614,
-   "z_r": 1.8430579835808099,
-   "z_s": 2.8016073389393763,
-   "c": 1.8430579835808099,
+   "z_r": 1.7898490778143474,
+   "z_s": 3.9974023350696553,
+   "c": 1.7898490778143474,
    "registry": null
   },
   {
@@ -79,9 +105,9 @@
    "value": 0.061715177192150625,
    "expected_rolling": 0.04727817085741733,
    "expected_seasonal": 0.03644000244887614,
-   "z_r": 1.8430579835808099,
-   "z_s": 2.8016073389393763,
-   "c": 1.8430579835808099,
+   "z_r": 1.7898490778143474,
+   "z_s": 3.9974023350696553,
+   "c": 1.7898490778143474,
    "registry": null
   },
   {
@@ -92,48 +118,9 @@
    "value": 0.061715177192150625,
    "expected_rolling": 0.04727817085741733,
    "expected_seasonal": 0.03644000244887614,
-   "z_r": 1.8430579835808099,
-   "z_s": 2.8016073389393763,
-   "c": 1.8430579835808099,
-   "registry": null
-  },
-  {
-   "metric": "p95_total_amount",
-   "kind": "level",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 77.37,
-   "expected_rolling": 82.69,
-   "expected_seasonal": 89.48,
-   "z_r": 1.8256629181094057,
-   "z_s": 4.1736313349761325,
-   "c": 1.8256629181094057,
-   "registry": null
-  },
-  {
-   "metric": "p50_fare_amount",
-   "kind": "level",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 12.8,
-   "expected_rolling": 14.2,
-   "expected_seasonal": 15.0,
-   "z_r": 1.7436574460400291,
-   "z_s": 2.6864979057527703,
-   "c": 1.7436574460400291,
-   "registry": null
-  },
-  {
-   "metric": "p50_total_amount",
-   "kind": "level",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 20.16,
-   "expected_rolling": 21.39,
-   "expected_seasonal": 23.590000000000003,
-   "z_r": 1.540484689085103,
-   "z_s": 5.104538872626136,
-   "c": 1.540484689085103,
+   "z_r": 1.7898490778143474,
+   "z_s": 3.9974023350696553,
+   "c": 1.7898490778143474,
    "registry": null
   },
   {
@@ -144,9 +131,22 @@
    "value": 0.13740662591113095,
    "expected_rolling": 0.15193452135885846,
    "expected_seasonal": 0.13189185691839647,
-   "z_r": 1.3661950246993206,
-   "z_s": 1.7431989542725104,
-   "c": 1.3661950246993206,
+   "z_r": 1.7405450433103107,
+   "z_s": 1.5720573655822758,
+   "c": 1.5720573655822758,
+   "registry": null
+  },
+  {
+   "metric": "p50_total_amount",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 20.16,
+   "expected_rolling": 21.39,
+   "expected_seasonal": 23.590000000000003,
+   "z_r": 1.2992363025636162,
+   "z_s": 5.402544708813901,
+   "c": 1.2992363025636162,
    "registry": null
   }
  ],

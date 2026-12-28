@@ -1,12 +1,12 @@
 {
  "month": "2024-06",
  "decision": "ACCEPT",
- "month_score": 0.699935474698427,
- "worst_metric": "p95_fare_amount",
+ "month_score": 0.9042194183028797,
+ "worst_metric": "share_payment_type_4",
  "reason": "Every number is close to recent months or to the same month last year.",
  "thresholds": {
-  "warn": 2.5,
-  "quarantine": 5.0
+  "warn": 2.0,
+  "quarantine": 4.0
  },
  "needed_review": false,
  "entered_history": true,
@@ -20,19 +20,6 @@
  },
  "top_metrics": [
   {
-   "metric": "p95_fare_amount",
-   "kind": "level",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 65.0,
-   "expected_rolling": 61.8,
-   "expected_seasonal": 61.80000000000001,
-   "z_r": 0.699935474698427,
-   "z_s": 1.0115762254297596,
-   "c": 0.699935474698427,
-   "registry": null
-  },
-  {
    "metric": "share_payment_type_4",
    "kind": "ratio",
    "status": "scored",
@@ -40,9 +27,9 @@
    "value": 0.018019644591295247,
    "expected_rolling": 0.016250082341789325,
    "expected_seasonal": 0.01682412390247033,
-   "z_r": 0.6949263729596562,
-   "z_s": 0.7318989031878167,
-   "c": 0.6949263729596562,
+   "z_r": 1.2941047965523218,
+   "z_s": 0.9042194183028797,
+   "c": 0.9042194183028797,
    "registry": null
   },
   {
@@ -53,9 +40,9 @@
    "value": 0.01378704128313997,
    "expected_rolling": 0.012448890799817544,
    "expected_seasonal": 0.012783850866168397,
-   "z_r": 0.5921386729933887,
-   "z_s": 0.6263557888447775,
-   "c": 0.5921386729933887,
+   "z_r": 0.9907541940198644,
+   "z_s": 0.7208844867683154,
+   "c": 0.7208844867683154,
    "registry": null
   },
   {
@@ -67,21 +54,8 @@
    "expected_rolling": 13.5,
    "expected_seasonal": 13.5,
    "z_r": 0.5352418528543682,
-   "z_s": 0.6921783842578852,
-   "c": 0.5352418528543682,
-   "registry": null
-  },
-  {
-   "metric": "negative_fare",
-   "kind": "ratio",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 0.017423463484472306,
-   "expected_rolling": 0.016318747020343725,
-   "expected_seasonal": 0.01670452884574776,
-   "z_r": 0.35957532065660014,
-   "z_s": 0.3514920436639157,
-   "c": 0.3514920436639157,
+   "z_s": 0.36825436907505,
+   "c": 0.36825436907505,
    "registry": null
   },
   {
@@ -92,9 +66,9 @@
    "value": 45.016666666666666,
    "expected_rolling": 42.083333333333336,
    "expected_seasonal": 44.38333333333334,
-   "z_r": 0.8789338532360236,
-   "z_s": 0.3375857290074917,
-   "c": 0.3375857290074917,
+   "z_r": 0.5419036212093683,
+   "z_s": 0.3588551764386964,
+   "c": 0.3588551764386964,
    "registry": null
   },
   {
@@ -105,22 +79,35 @@
    "value": 0.010126319757074564,
    "expected_rolling": 0.011265721174325732,
    "expected_seasonal": 0.010516228369204204,
-   "z_r": 0.4012086812122558,
-   "z_s": 0.27084410413506294,
-   "c": 0.27084410413506294,
+   "z_r": 0.7642127069926933,
+   "z_s": 0.341043852982708,
+   "c": 0.341043852982708,
    "registry": null
   },
   {
-   "metric": "share_ratecodeid_5",
+   "metric": "negative_fare",
    "kind": "ratio",
    "status": "scored",
    "seasonal": "ok",
-   "value": 0.007449438332410806,
-   "expected_rolling": 0.006499750020558924,
-   "expected_seasonal": 0.007125783923462223,
-   "z_r": 0.6903159933214542,
-   "z_s": 0.18260780694218454,
-   "c": 0.18260780694218454,
+   "value": 0.017423463484472306,
+   "expected_rolling": 0.016318747020343725,
+   "expected_seasonal": 0.01670452884574776,
+   "z_r": 0.3361778014163774,
+   "z_s": 0.30571233935575876,
+   "c": 0.30571233935575876,
+   "registry": null
+  },
+  {
+   "metric": "p95_fare_amount",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 65.0,
+   "expected_rolling": 61.8,
+   "expected_seasonal": 61.80000000000001,
+   "z_r": 0.6573041901088051,
+   "z_s": 0.29837831386414776,
+   "c": 0.29837831386414776,
    "registry": null
   },
   {
@@ -131,22 +118,35 @@
    "value": 2.52,
    "expected_rolling": 2.56,
    "expected_seasonal": 2.62,
-   "z_r": 0.16911531550576064,
-   "z_s": 0.5381146614720675,
-   "c": 0.16911531550576064,
+   "z_r": 0.2580944883921999,
+   "z_s": 0.36391426179992,
+   "c": 0.2580944883921999,
    "registry": null
   },
   {
-   "metric": "night_share",
+   "metric": "p95_trip_distance",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 13.75,
+   "expected_rolling": 13.6,
+   "expected_seasonal": 13.919999999999998,
+   "z_r": 0.17340238601683192,
+   "z_s": 0.15032341640912544,
+   "c": 0.15032341640912544,
+   "registry": null
+  },
+  {
+   "metric": "share_vendorid_2",
    "kind": "ratio",
    "status": "scored",
    "seasonal": "ok",
-   "value": 0.08813506355827444,
-   "expected_rolling": 0.07924362509742369,
-   "expected_seasonal": 0.0892435477154817,
-   "z_r": 1.2258873358112035,
-   "z_s": 0.15123121950691554,
-   "c": 0.15123121950691554,
+   "value": 0.7629227905909624,
+   "expected_rolling": 0.7575105519210287,
+   "expected_seasonal": 0.7620466326832859,
+   "z_r": 1.4333145797204665,
+   "z_s": 0.14023605673798778,
+   "c": 0.14023605673798778,
    "registry": null
   }
  ],

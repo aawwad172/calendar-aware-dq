@@ -1,0 +1,159 @@
+{
+ "month": "2025-09",
+ "decision": "WARN",
+ "month_score": 2.625831236700083,
+ "worst_metric": "share_ratecodeid_99",
+ "reason": "The share of trips with RatecodeID 99 is 2.017%, while recent months suggest 1.419% and last year suggests 1.076%.",
+ "thresholds": {
+  "warn": 2.0,
+  "quarantine": 4.0
+ },
+ "needed_review": true,
+ "entered_history": true,
+ "schema": {
+  "missing": [],
+  "extra": [],
+  "changed": {},
+  "empty": [],
+  "registered": [
+   "cbd_congestion_fee"
+  ],
+  "schema_ok": true
+ },
+ "top_metrics": [
+  {
+   "metric": "share_ratecodeid_99",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.020170476933155965,
+   "expected_rolling": 0.014185053820721048,
+   "expected_seasonal": 0.010762616830274756,
+   "z_r": 2.625831236700083,
+   "z_s": 3.538797131366249,
+   "c": 2.625831236700083,
+   "registry": null
+  },
+  {
+   "metric": "share_vendorid_2",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.7937005632772408,
+   "expected_rolling": 0.7992140474274826,
+   "expected_seasonal": 0.8047624691176077,
+   "z_r": 1.2770364648506505,
+   "z_s": 5.183494510208876,
+   "c": 1.2770364648506505,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_2",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.08752474409052896,
+   "expected_rolling": 0.09848157061249363,
+   "expected_seasonal": 0.07329367987980867,
+   "z_r": 1.1705440119409967,
+   "z_s": 2.8474492311839987,
+   "c": 1.1705440119409967,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.6295684677659336,
+   "expected_rolling": 0.6011003438606625,
+   "expected_seasonal": 0.5874696830624798,
+   "z_r": 1.2996099689039173,
+   "z_s": 1.0939442158981938,
+   "c": 1.0939442158981938,
+   "registry": null
+  },
+  {
+   "metric": "night_share",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.09226972852365847,
+   "expected_rolling": 0.09886401885122678,
+   "expected_seasonal": 0.09985637199114664,
+   "z_r": 0.9632259883015843,
+   "z_s": 1.6630024890223905,
+   "c": 0.9632259883015843,
+   "registry": null
+  },
+  {
+   "metric": "rows_per_day",
+   "kind": "count",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 141700.5,
+   "expected_rolling": 125772.99999999994,
+   "expected_seasonal": 153455.70473394802,
+   "z_r": 0.9868054390536484,
+   "z_s": 0.9542482880897348,
+   "c": 0.9542482880897348,
+   "registry": null
+  },
+  {
+   "metric": "zero_distance",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.029283124147997597,
+   "expected_rolling": 0.031204545033958215,
+   "expected_seasonal": 0.03791856302473115,
+   "z_r": 0.6266304660458646,
+   "z_s": 1.0027156831045831,
+   "c": 0.6266304660458646,
+   "registry": null
+  },
+  {
+   "metric": "null_passenger_count",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.2510447504890009,
+   "expected_rolling": 0.26641827583385636,
+   "expected_seasonal": 0.3088943477090895,
+   "z_r": 0.5199105065152153,
+   "z_s": 1.6173827674457557,
+   "c": 0.5199105065152153,
+   "registry": null
+  },
+  {
+   "metric": "null_congestion_surcharge",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.2510447504890009,
+   "expected_rolling": 0.26641827583385636,
+   "expected_seasonal": 0.3088943477090895,
+   "z_r": 0.5199105065152153,
+   "z_s": 1.6173827674457557,
+   "c": 0.5199105065152153,
+   "registry": null
+  },
+  {
+   "metric": "null_airport_fee",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.2510447504890009,
+   "expected_rolling": 0.26641827583385636,
+   "expected_seasonal": 0.3088943477090895,
+   "z_r": 0.5199105065152153,
+   "z_s": 1.6173827674457557,
+   "c": 0.5199105065152153,
+   "registry": null
+  }
+ ],
+ "not_scored": {},
+ "seasonal_unavailable": [
+  "null_cbd_congestion_fee"
+ ]
+}

@@ -1,0 +1,181 @@
+month,decision,score,threshold,metric,run,event_month
+2025-01,QUARANTINE,5.786257904036025,5.0,negative_fare,ours | start,True
+2025-02,QUARANTINE,7.538922612292928,5.0,negative_fare,ours | start,False
+2025-03,WARN,1.7678388965022256,5.0,negative_fare,ours | start,False
+2025-04,QUARANTINE,7.288264913858452,5.0,share_vendorid_7,ours | start,False
+2025-05,QUARANTINE,8.594748082613124,5.0,share_vendorid_7,ours | start,False
+2025-06,QUARANTINE,6.7917694755572295,5.0,share_vendorid_7,ours | start,False
+2025-07,ACCEPT,0.5138916897476005,5.0,negative_total,ours | start,True
+2025-08,ACCEPT,1.5929604888312632,5.0,share_ratecodeid_99,ours | start,False
+2025-09,WARN,3.0400206959416045,5.0,share_ratecodeid_99,ours | start,False
+2025-10,ACCEPT,1.920048475201309,5.0,share_ratecodeid_99,ours | start,False
+2025-11,WARN,2.60924278984349,5.0,share_payment_type_4,ours | start,True
+2025-12,WARN,3.4572414190276133,5.0,negative_fare,ours | start,True
+2025-01,QUARANTINE,9.671252753851142,4.0,negative_fare,ours | chosen,True
+2025-02,QUARANTINE,12.483354533599325,4.0,negative_fare,ours | chosen,False
+2025-03,WARN,2.6399855539184998,4.0,night_share,ours | chosen,False
+2025-04,QUARANTINE,5.590318467255547,4.0,share_vendorid_7,ours | chosen,False
+2025-05,QUARANTINE,4.041471196414029,4.0,share_vendorid_7,ours | chosen,False
+2025-06,ACCEPT,1.303255892065235,4.0,share_vendorid_7,ours | chosen,False
+2025-07,ACCEPT,0.8889391723168183,4.0,p95_tip_amount,ours | chosen,True
+2025-08,ACCEPT,1.8506818950017814,4.0,share_ratecodeid_99,ours | chosen,False
+2025-09,WARN,2.625831236700083,4.0,share_ratecodeid_99,ours | chosen,False
+2025-10,WARN,2.804830753041469,4.0,share_vendorid_2,ours | chosen,False
+2025-11,WARN,2.28770083206679,4.0,share_payment_type_4,ours | chosen,True
+2025-12,QUARANTINE,5.099260449906505,4.0,negative_fare,ours | chosen,True
+2025-01,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",True
+2025-02,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-03,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-04,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-05,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-06,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-07,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",True
+2025-08,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-09,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-10,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",False
+2025-11,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",True
+2025-12,QUARANTINE,inf,4.0,columns,"ours | chosen, no registry",True
+2025-01,QUARANTINE,9.671252753851142,4.0,negative_fare,"ours | chosen, registry for columns only",True
+2025-02,QUARANTINE,12.483354533599325,4.0,negative_fare,"ours | chosen, registry for columns only",False
+2025-03,QUARANTINE,4.620296612610052,4.0,share_vendorid_7,"ours | chosen, registry for columns only",False
+2025-04,QUARANTINE,5.590318467255547,4.0,share_vendorid_7,"ours | chosen, registry for columns only",False
+2025-05,QUARANTINE,4.041471196414029,4.0,share_vendorid_7,"ours | chosen, registry for columns only",False
+2025-06,ACCEPT,1.303255892065235,4.0,share_vendorid_7,"ours | chosen, registry for columns only",False
+2025-07,ACCEPT,0.8889391723168183,4.0,p95_tip_amount,"ours | chosen, registry for columns only",True
+2025-08,ACCEPT,1.8506818950017814,4.0,share_ratecodeid_99,"ours | chosen, registry for columns only",False
+2025-09,WARN,2.625831236700083,4.0,share_ratecodeid_99,"ours | chosen, registry for columns only",False
+2025-10,WARN,2.804830753041469,4.0,share_vendorid_2,"ours | chosen, registry for columns only",False
+2025-11,WARN,2.28770083206679,4.0,share_payment_type_4,"ours | chosen, registry for columns only",True
+2025-12,QUARANTINE,5.099260449906505,4.0,negative_fare,"ours | chosen, registry for columns only",True
+2025-01,QUARANTINE,11.672631090311905,3.0,share_payment_type_1,ours | old rule,True
+2025-02,QUARANTINE,6.388925867199123,3.0,negative_fare,ours | old rule,False
+2025-03,QUARANTINE,3.8939888271045953,3.0,night_share,ours | old rule,False
+2025-04,WARN,2.1970960421966836,3.0,share_vendorid_7,ours | old rule,False
+2025-05,WARN,2.0881942412420154,3.0,negative_total,ours | old rule,False
+2025-06,ACCEPT,1.3874898654370424,3.0,share_vendorid_1,ours | old rule,False
+2025-07,WARN,1.6080727424089765,3.0,share_payment_type_2,ours | old rule,True
+2025-08,WARN,1.830480430048466,3.0,share_ratecodeid_99,ours | old rule,False
+2025-09,ACCEPT,1.1831728216259154,3.0,share_vendorid_1,ours | old rule,False
+2025-10,WARN,2.256817206451675,3.0,share_vendorid_1,ours | old rule,False
+2025-11,QUARANTINE,4.616185147849125,3.0,negative_fare,ours | old rule,True
+2025-12,WARN,2.863922561084223,3.0,negative_fare,ours | old rule,True
+2025-01,QUARANTINE,2.18918125392986,1.0,negative_fare,B0_rules | start,True
+2025-02,QUARANTINE,2.820714534005588,1.0,null_passenger_count,B0_rules | start,False
+2025-03,QUARANTINE,5.182067119119514,1.0,new_codes_vendorid,B0_rules | start,False
+2025-04,QUARANTINE,8.523749714460429,1.0,new_codes_vendorid,B0_rules | start,False
+2025-05,QUARANTINE,13.776815201732637,1.0,new_codes_vendorid,B0_rules | start,False
+2025-06,QUARANTINE,15.631187889779223,1.0,new_codes_vendorid,B0_rules | start,False
+2025-07,QUARANTINE,14.218652498112961,1.0,new_codes_vendorid,B0_rules | start,True
+2025-08,QUARANTINE,13.227419223517252,1.0,new_codes_vendorid,B0_rules | start,False
+2025-09,QUARANTINE,13.31046820582849,1.0,new_codes_vendorid,B0_rules | start,False
+2025-10,QUARANTINE,15.209884437845064,1.0,new_codes_vendorid,B0_rules | start,False
+2025-11,QUARANTINE,14.359393549214099,1.0,new_codes_vendorid,B0_rules | start,True
+2025-12,QUARANTINE,13.33703135373098,1.0,new_codes_vendorid,B0_rules | start,True
+2025-01,QUARANTINE,1.6418859404473947,1.0,negative_fare,B0_rules | chosen,True
+2025-02,QUARANTINE,2.115535900504191,1.0,null_passenger_count,B0_rules | chosen,False
+2025-03,QUARANTINE,5.182067119119514,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-04,QUARANTINE,8.523749714460429,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-05,QUARANTINE,13.776815201732637,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-06,QUARANTINE,15.631187889779223,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-07,QUARANTINE,14.218652498112961,1.0,new_codes_vendorid,B0_rules | chosen,True
+2025-08,QUARANTINE,13.227419223517252,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-09,QUARANTINE,13.31046820582849,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-10,QUARANTINE,15.209884437845064,1.0,new_codes_vendorid,B0_rules | chosen,False
+2025-11,QUARANTINE,14.359393549214099,1.0,new_codes_vendorid,B0_rules | chosen,True
+2025-12,QUARANTINE,13.33703135373098,1.0,new_codes_vendorid,B0_rules | chosen,True
+2025-01,QUARANTINE,3.119083148610782,1.0,max_airport_fee,B1_knn | start,True
+2025-02,ACCEPT,0.9219842554869095,1.0,max_airport_fee,B1_knn | start,False
+2025-03,ACCEPT,0.8612379312276823,1.0,std_vendorid,B1_knn | start,False
+2025-04,ACCEPT,0.7237086908085602,1.0,std_vendorid,B1_knn | start,False
+2025-05,ACCEPT,0.8861271460771667,1.0,std_vendorid,B1_knn | start,False
+2025-06,QUARANTINE,129.52783098504327,1.0,min_mta_tax,B1_knn | start,False
+2025-07,QUARANTINE,33.97302635627303,1.0,max_mta_tax,B1_knn | start,True
+2025-08,ACCEPT,0.7745774674990031,1.0,top_share_congestion_surcharge,B1_knn | start,False
+2025-09,ACCEPT,0.6828528053880613,1.0,max_passenger_count,B1_knn | start,False
+2025-10,ACCEPT,0.578845680478798,1.0,distinct_passenger_count,B1_knn | start,False
+2025-11,ACCEPT,0.7778440333982933,1.0,distinct_improvement_surcharge,B1_knn | start,True
+2025-12,ACCEPT,0.5775726727334161,1.0,distinct_passenger_count,B1_knn | start,True
+2025-01,QUARANTINE,3.119083148610782,0.8,max_airport_fee,B1_knn | chosen,True
+2025-02,QUARANTINE,0.9219842554869095,0.8,max_airport_fee,B1_knn | chosen,False
+2025-03,QUARANTINE,0.8612379312276823,0.8,std_vendorid,B1_knn | chosen,False
+2025-04,ACCEPT,0.7237086908085602,0.8,std_vendorid,B1_knn | chosen,False
+2025-05,QUARANTINE,0.8861271460771667,0.8,std_vendorid,B1_knn | chosen,False
+2025-06,QUARANTINE,129.52783098504327,0.8,min_mta_tax,B1_knn | chosen,False
+2025-07,QUARANTINE,33.97302635627303,0.8,max_mta_tax,B1_knn | chosen,True
+2025-08,ACCEPT,0.7745774674990031,0.8,top_share_congestion_surcharge,B1_knn | chosen,False
+2025-09,ACCEPT,0.6828528053880613,0.8,max_passenger_count,B1_knn | chosen,False
+2025-10,ACCEPT,0.578845680478798,0.8,distinct_passenger_count,B1_knn | chosen,False
+2025-11,ACCEPT,0.7778440333982933,0.8,distinct_improvement_surcharge,B1_knn | chosen,True
+2025-12,ACCEPT,0.5775726727334161,0.8,distinct_passenger_count,B1_knn | chosen,True
+2025-01,QUARANTINE,3.2374197095563155,1.0,share_vendorid_7,B1_yoy | start,True
+2025-02,QUARANTINE,2.1060260701287286,1.0,share_vendorid_7,B1_yoy | start,False
+2025-03,QUARANTINE,2.0406557766402527,1.0,share_vendorid_7,B1_yoy | start,False
+2025-04,QUARANTINE,1.0747585967452224,1.0,share_vendorid_7,B1_yoy | start,False
+2025-05,QUARANTINE,1.4019981727309658,1.0,negative_total,B1_yoy | start,False
+2025-06,ACCEPT,0.8805273374243086,1.0,share_vendorid_7,B1_yoy | start,False
+2025-07,ACCEPT,0.9083511013537883,1.0,share_payment_type_5,B1_yoy | start,True
+2025-08,ACCEPT,0.73248829935369,1.0,share_ratecodeid_99,B1_yoy | start,False
+2025-09,ACCEPT,0.8639737994204384,1.0,share_ratecodeid_99,B1_yoy | start,False
+2025-10,QUARANTINE,1.0906657337998449,1.0,share_payment_type_4,B1_yoy | start,False
+2025-11,QUARANTINE,1.1644659231132413,1.0,share_payment_type_4,B1_yoy | start,True
+2025-12,QUARANTINE,1.3514010281715492,1.0,negative_total,B1_yoy | start,True
+2025-01,QUARANTINE,3.2374197095563155,0.8,share_vendorid_7,B1_yoy | chosen,True
+2025-02,QUARANTINE,2.1060260701287286,0.8,share_vendorid_7,B1_yoy | chosen,False
+2025-03,QUARANTINE,2.0406557766402527,0.8,share_vendorid_7,B1_yoy | chosen,False
+2025-04,QUARANTINE,1.0747585967452224,0.8,share_vendorid_7,B1_yoy | chosen,False
+2025-05,QUARANTINE,1.4019981727309658,0.8,negative_total,B1_yoy | chosen,False
+2025-06,QUARANTINE,0.8805273374243086,0.8,share_vendorid_7,B1_yoy | chosen,False
+2025-07,QUARANTINE,0.9083511013537883,0.8,share_payment_type_5,B1_yoy | chosen,True
+2025-08,ACCEPT,0.73248829935369,0.8,share_ratecodeid_99,B1_yoy | chosen,False
+2025-09,QUARANTINE,0.8639737994204384,0.8,share_ratecodeid_99,B1_yoy | chosen,False
+2025-10,QUARANTINE,1.0906657337998449,0.8,share_payment_type_4,B1_yoy | chosen,False
+2025-11,QUARANTINE,1.1644659231132413,0.8,share_payment_type_4,B1_yoy | chosen,True
+2025-12,QUARANTINE,1.3514010281715492,0.8,negative_total,B1_yoy | chosen,True
+2025-01,ACCEPT,4.945235847789624,10.0,negative_fare,B2_avh_simplified | start,True
+2025-02,ACCEPT,4.8298044354300576,10.0,negative_fare,B2_avh_simplified | start,False
+2025-03,ACCEPT,4.258825981474135,10.0,share_vendorid_7,B2_avh_simplified | start,False
+2025-04,ACCEPT,4.518317022231212,10.0,share_vendorid_7,B2_avh_simplified | start,False
+2025-05,ACCEPT,5.225670052356037,10.0,share_vendorid_7,B2_avh_simplified | start,False
+2025-06,ACCEPT,4.145394877669601,10.0,share_vendorid_7,B2_avh_simplified | start,False
+2025-07,ACCEPT,3.1009310331982944,10.0,share_payment_type_1,B2_avh_simplified | start,True
+2025-08,ACCEPT,2.9376732365368388,10.0,negative_fare,B2_avh_simplified | start,False
+2025-09,ACCEPT,2.413845840369229,10.0,share_ratecodeid_99,B2_avh_simplified | start,False
+2025-10,ACCEPT,2.7925949127429974,10.0,share_ratecodeid_99,B2_avh_simplified | start,False
+2025-11,ACCEPT,3.288410991079261,10.0,negative_fare,B2_avh_simplified | start,True
+2025-12,ACCEPT,2.814128791219125,10.0,share_ratecodeid_99,B2_avh_simplified | start,True
+2025-01,QUARANTINE,5.638950706787212,4.0,negative_fare,B2_avh_simplified | chosen,True
+2025-02,QUARANTINE,5.325460205718872,4.0,negative_fare,B2_avh_simplified | chosen,False
+2025-03,QUARANTINE,11.254008029443682,4.0,share_vendorid_7,B2_avh_simplified | chosen,False
+2025-04,QUARANTINE,7.605320036773205,4.0,share_vendorid_7,B2_avh_simplified | chosen,False
+2025-05,QUARANTINE,7.387500445958101,4.0,share_vendorid_7,B2_avh_simplified | chosen,False
+2025-06,QUARANTINE,5.236534754251869,4.0,share_vendorid_7,B2_avh_simplified | chosen,False
+2025-07,ACCEPT,3.556241620362881,4.0,share_vendorid_7,B2_avh_simplified | chosen,True
+2025-08,ACCEPT,3.061246822389349,4.0,negative_fare,B2_avh_simplified | chosen,False
+2025-09,ACCEPT,2.8283392056735672,4.0,share_ratecodeid_99,B2_avh_simplified | chosen,False
+2025-10,ACCEPT,3.236539111437956,4.0,share_ratecodeid_99,B2_avh_simplified | chosen,False
+2025-11,ACCEPT,3.4038253596381565,4.0,negative_fare,B2_avh_simplified | chosen,True
+2025-12,ACCEPT,3.1790826482972743,4.0,share_ratecodeid_99,B2_avh_simplified | chosen,True
+2025-01,QUARANTINE,10.753237466282386,1.0,negative_fare,B3_prophet | start,True
+2025-02,QUARANTINE,3.6121094833939393,1.0,negative_fare,B3_prophet | start,False
+2025-03,QUARANTINE,3.701552024491178,1.0,share_vendorid_7,B3_prophet | start,False
+2025-04,QUARANTINE,3.183723356053626,1.0,share_vendorid_7,B3_prophet | start,False
+2025-05,QUARANTINE,3.5015328981777865,1.0,share_vendorid_7,B3_prophet | start,False
+2025-06,QUARANTINE,2.536687947393375,1.0,share_vendorid_7,B3_prophet | start,False
+2025-07,QUARANTINE,1.6790716403091197,1.0,share_vendorid_7,B3_prophet | start,True
+2025-08,QUARANTINE,1.7325690769256277,1.0,negative_fare,B3_prophet | start,False
+2025-09,QUARANTINE,1.4302475602089832,1.0,share_ratecodeid_99,B3_prophet | start,False
+2025-10,QUARANTINE,2.5747883583169338,1.0,share_payment_type_2,B3_prophet | start,False
+2025-11,QUARANTINE,3.233080492778701,1.0,share_payment_type_4,B3_prophet | start,True
+2025-12,QUARANTINE,7.031925729648017,1.0,negative_fare,B3_prophet | start,True
+2025-01,QUARANTINE,14.931403933286008,3.0,negative_fare,B3_prophet | chosen,True
+2025-02,QUARANTINE,3.8794519339900653,3.0,negative_fare,B3_prophet | chosen,False
+2025-03,QUARANTINE,5.936384361305087,3.0,share_vendorid_7,B3_prophet | chosen,False
+2025-04,QUARANTINE,4.038925866365719,3.0,share_vendorid_7,B3_prophet | chosen,False
+2025-05,QUARANTINE,4.103422689881125,3.0,share_vendorid_7,B3_prophet | chosen,False
+2025-06,ACCEPT,2.821067653309664,3.0,share_vendorid_7,B3_prophet | chosen,False
+2025-07,ACCEPT,1.8289675401107117,3.0,share_vendorid_7,B3_prophet | chosen,True
+2025-08,ACCEPT,1.8032284490574584,3.0,p50_trip_distance,B3_prophet | chosen,False
+2025-09,ACCEPT,1.6451554556238734,3.0,share_ratecodeid_99,B3_prophet | chosen,False
+2025-10,ACCEPT,2.7628472507856556,3.0,share_payment_type_2,B3_prophet | chosen,False
+2025-11,QUARANTINE,3.774624153244843,3.0,share_payment_type_4,B3_prophet | chosen,True
+2025-12,QUARANTINE,7.398208401764695,3.0,negative_fare,B3_prophet | chosen,True

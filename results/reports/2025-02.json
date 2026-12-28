@@ -1,0 +1,159 @@
+{
+ "month": "2025-02",
+ "decision": "QUARANTINE",
+ "month_score": 12.483354533599325,
+ "worst_metric": "negative_fare",
+ "reason": "The share of trips with a negative fare is 5.106%, while recent months suggest 2.138% and last year suggests 2.227%.",
+ "thresholds": {
+  "warn": 2.0,
+  "quarantine": 4.0
+ },
+ "needed_review": true,
+ "entered_history": true,
+ "schema": {
+  "missing": [],
+  "extra": [],
+  "changed": {},
+  "empty": [],
+  "registered": [
+   "cbd_congestion_fee"
+  ],
+  "schema_ok": true
+ },
+ "top_metrics": [
+  {
+   "metric": "negative_fare",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.05105599010270456,
+   "expected_rolling": 0.021383878566262792,
+   "expected_seasonal": 0.022272830531106506,
+   "z_r": 20.282183543394975,
+   "z_s": 12.483354533599325,
+   "c": 12.483354533599325,
+   "registry": null
+  },
+  {
+   "metric": "share_ratecodeid_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.7303098802725781,
+   "expected_rolling": 0.8399004598821458,
+   "expected_seasonal": 0.8290073970014455,
+   "z_r": 6.9241683830409055,
+   "z_s": 4.2673052611073965,
+   "c": 4.2673052611073965,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.6530110190150056,
+   "expected_rolling": 0.7451179283665692,
+   "expected_seasonal": 0.7415948868052084,
+   "z_r": 7.272455175539606,
+   "z_s": 3.1144422220937,
+   "c": 3.1144422220937,
+   "registry": null
+  },
+  {
+   "metric": "null_passenger_count",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.22555619876546557,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.1169153896250695,
+   "z_r": 5.3907618025719115,
+   "z_s": 3.06024957292329,
+   "c": 3.06024957292329,
+   "registry": null
+  },
+  {
+   "metric": "null_congestion_surcharge",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.22555619876546557,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.1169153896250695,
+   "z_r": 5.3907618025719115,
+   "z_s": 3.06024957292329,
+   "c": 3.06024957292329,
+   "registry": null
+  },
+  {
+   "metric": "null_airport_fee",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.22555619876546557,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.1169153896250695,
+   "z_r": 5.3907618025719115,
+   "z_s": 3.06024957292329,
+   "c": 3.06024957292329,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_0",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.22555619876546557,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.1169153896250695,
+   "z_r": 5.3907618025719115,
+   "z_s": 3.06024957292329,
+   "c": 3.06024957292329,
+   "registry": null
+  },
+  {
+   "metric": "p50_tip_amount",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 2.11,
+   "expected_rolling": 2.65,
+   "expected_seasonal": 2.55,
+   "z_r": 3.0164058965149354,
+   "z_s": 2.2081702298504418,
+   "c": 2.2081702298504418,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_2",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.09489222072243436,
+   "expected_rolling": 0.12336272055845143,
+   "expected_seasonal": 0.10883482511072393,
+   "z_r": 3.060223460861617,
+   "z_s": 2.163293390735025,
+   "c": 2.163293390735025,
+   "registry": null
+  },
+  {
+   "metric": "total_mismatch",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.3573941668905168,
+   "expected_rolling": 0.2824925288691298,
+   "expected_seasonal": 0.29214903867729425,
+   "z_r": 2.807282900377453,
+   "z_s": 2.0549222926482207,
+   "c": 2.0549222926482207,
+   "registry": "congestion-pricing"
+  }
+ ],
+ "not_scored": {
+  "null_cbd_congestion_fee": "not_enough_history"
+ },
+ "seasonal_unavailable": []
+}

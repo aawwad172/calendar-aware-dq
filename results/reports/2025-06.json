@@ -1,0 +1,159 @@
+{
+ "month": "2025-06",
+ "decision": "ACCEPT",
+ "month_score": 1.303255892065235,
+ "worst_metric": "share_vendorid_7",
+ "reason": "Every number is close to recent months or to the same month last year.",
+ "thresholds": {
+  "warn": 2.0,
+  "quarantine": 4.0
+ },
+ "needed_review": false,
+ "entered_history": true,
+ "schema": {
+  "missing": [],
+  "extra": [],
+  "changed": {},
+  "empty": [],
+  "registered": [
+   "cbd_congestion_fee"
+  ],
+  "schema_ok": true
+ },
+ "top_metrics": [
+  {
+   "metric": "share_vendorid_7",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.015631187889779224,
+   "expected_rolling": 0.008523749714460429,
+   "expected_seasonal": 0.008523749714460429,
+   "z_r": 1.303255892065235,
+   "z_s": 1.3801194946687385,
+   "c": 1.303255892065235,
+   "registry": null
+  },
+  {
+   "metric": "share_ratecodeid_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.6665361233969317,
+   "expected_rolling": 0.7289936426137149,
+   "expected_seasonal": 0.728635970218167,
+   "z_r": 1.285671378221158,
+   "z_s": 1.115286769695854,
+   "c": 1.115286769695854,
+   "registry": null
+  },
+  {
+   "metric": "null_passenger_count",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.28058228621129966,
+   "expected_rolling": 0.22113538436820684,
+   "expected_seasonal": 0.22094031934128627,
+   "z_r": 1.1219424093338624,
+   "z_s": 1.0853832877572556,
+   "c": 1.0853832877572556,
+   "registry": null
+  },
+  {
+   "metric": "null_congestion_surcharge",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.28058228621129966,
+   "expected_rolling": 0.22113538436820684,
+   "expected_seasonal": 0.22094031934128627,
+   "z_r": 1.1219424093338624,
+   "z_s": 1.0853832877572556,
+   "c": 1.0853832877572556,
+   "registry": null
+  },
+  {
+   "metric": "null_airport_fee",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.28058228621129966,
+   "expected_rolling": 0.22113538436820684,
+   "expected_seasonal": 0.22094031934128627,
+   "z_r": 1.1219424093338624,
+   "z_s": 1.0853832877572556,
+   "c": 1.0853832877572556,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_0",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.28058228621129966,
+   "expected_rolling": 0.22113538436820684,
+   "expected_seasonal": 0.22094031934128627,
+   "z_r": 1.1219424093338624,
+   "z_s": 1.0853832877572556,
+   "c": 1.0853832877572556,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.6003696541258767,
+   "expected_rolling": 0.6523518324678059,
+   "expected_seasonal": 0.651403866879366,
+   "z_r": 1.3388933119600892,
+   "z_s": 1.0841299633058226,
+   "c": 1.0841299633058226,
+   "registry": null
+  },
+  {
+   "metric": "p50_trip_distance",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 1.92,
+   "expected_rolling": 1.8,
+   "expected_seasonal": 1.8,
+   "z_r": 0.9603380389897228,
+   "z_s": 1.3653275079359666,
+   "c": 0.9603380389897228,
+   "registry": null
+  },
+  {
+   "metric": "total_mismatch",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.37549595647426764,
+   "expected_rolling": 0.33388569152648434,
+   "expected_seasonal": 0.3295550626879674,
+   "z_r": 1.1796049655737881,
+   "z_s": 0.8813239443485695,
+   "c": 0.8813239443485695,
+   "registry": null
+  },
+  {
+   "metric": "negative_fare",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.06374451764531709,
+   "expected_rolling": 0.050352487191988336,
+   "expected_seasonal": 0.05145720365611692,
+   "z_r": 1.6521104766590582,
+   "z_s": 0.7391157317752951,
+   "c": 0.7391157317752951,
+   "registry": null
+  }
+ ],
+ "not_scored": {},
+ "seasonal_unavailable": [
+  "null_cbd_congestion_fee"
+ ]
+}

@@ -1,0 +1,11 @@
+CPU: Apple M2 Max (12 cores)
+RAM: 32 GB
+OS: macOS 27.3
+Python: 3.13.15
+duckdb: 2.0.1
+pandas: 3.1.2
+numpy: 2.5.5
+pyarrow: 27.0.0
+scikit-learn: 1.10.0
+prophet: 1.6.0
+matplotlib: 3.11.2

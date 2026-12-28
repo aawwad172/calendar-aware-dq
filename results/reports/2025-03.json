@@ -1,0 +1,159 @@
+{
+ "month": "2025-03",
+ "decision": "WARN",
+ "month_score": 2.6399855539184998,
+ "worst_metric": "night_share",
+ "reason": "The share of trips starting from 00:00 to 05:59 is 9.283%, while recent months suggest 7.853% and last year suggests 8.442%.",
+ "thresholds": {
+  "warn": 2.0,
+  "quarantine": 4.0
+ },
+ "needed_review": true,
+ "entered_history": true,
+ "schema": {
+  "missing": [],
+  "extra": [],
+  "changed": {},
+  "empty": [],
+  "registered": [
+   "cbd_congestion_fee"
+  ],
+  "schema_ok": true
+ },
+ "top_metrics": [
+  {
+   "metric": "share_vendorid_7",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.005182067119119514,
+   "expected_rolling": 0.0003470277904228387,
+   "expected_seasonal": 0.0003470277904228387,
+   "z_r": 4.620296612610052,
+   "z_s": 4.620296612610052,
+   "c": 4.620296612610052,
+   "registry": "vendor-7"
+  },
+  {
+   "metric": "night_share",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.0928347747799473,
+   "expected_rolling": 0.07852899351006237,
+   "expected_seasonal": 0.08442248064514116,
+   "z_r": 2.6399855539184998,
+   "z_s": 2.9718863896149066,
+   "c": 2.6399855539184998,
+   "registry": null
+  },
+  {
+   "metric": "negative_fare",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.050352487191988336,
+   "expected_rolling": 0.04147010870659922,
+   "expected_seasonal": 0.045157237012394325,
+   "z_r": 3.3397328837857736,
+   "z_s": 1.7657643857074594,
+   "c": 1.7657643857074594,
+   "registry": null
+  },
+  {
+   "metric": "share_vendorid_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.20128884650577758,
+   "expected_rolling": 0.216869636679744,
+   "expected_seasonal": 0.21310157624658452,
+   "z_r": 1.6549786595074187,
+   "z_s": 1.3436857978614067,
+   "c": 1.3436857978614067,
+   "registry": null
+  },
+  {
+   "metric": "zero_passengers",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.00547975674367114,
+   "expected_rolling": 0.007094790381978035,
+   "expected_seasonal": 0.00702738530703364,
+   "z_r": 0.8356930275937762,
+   "z_s": 1.0852480146292833,
+   "c": 0.8356930275937762,
+   "registry": null
+  },
+  {
+   "metric": "share_vendorid_2",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.7934485123600298,
+   "expected_rolling": 0.782642625256602,
+   "expected_seasonal": 0.7863699891582708,
+   "z_r": 1.1591869100164989,
+   "z_s": 0.8300444403609095,
+   "c": 0.8300444403609095,
+   "registry": null
+  },
+  {
+   "metric": "p50_trip_distance",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 1.8,
+   "expected_rolling": 1.68,
+   "expected_seasonal": 1.7399999999999998,
+   "z_r": 1.4036565252482724,
+   "z_s": 0.7568303943086369,
+   "c": 0.7568303943086369,
+   "registry": null
+  },
+  {
+   "metric": "negative_total",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.016569780836266604,
+   "expected_rolling": 0.018138964199738376,
+   "expected_seasonal": 0.018531372887397368,
+   "z_r": 0.6800734310456333,
+   "z_s": 1.0529620382550158,
+   "c": 0.6800734310456333,
+   "registry": null
+  },
+  {
+   "metric": "share_ratecodeid_99",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.010611646033044514,
+   "expected_rolling": 0.011480845312537909,
+   "expected_seasonal": 0.012399703119320774,
+   "z_r": 0.5731182806392727,
+   "z_s": 0.5733315499703898,
+   "c": 0.5731182806392727,
+   "registry": null
+  },
+  {
+   "metric": "total_mismatch",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.33388569152648434,
+   "expected_rolling": 0.319923653886107,
+   "expected_seasonal": 0.3591738798253392,
+   "z_r": 0.4856750645165802,
+   "z_s": 0.8110279202913057,
+   "c": 0.4856750645165802,
+   "registry": "congestion-pricing"
+  }
+ ],
+ "not_scored": {
+  "null_cbd_congestion_fee": "not_enough_history"
+ },
+ "seasonal_unavailable": []
+}

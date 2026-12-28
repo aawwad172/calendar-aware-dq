@@ -1,0 +1,159 @@
+{
+ "month": "2025-01",
+ "decision": "QUARANTINE",
+ "month_score": 9.671252753851142,
+ "worst_metric": "negative_fare",
+ "reason": "The share of trips with a negative fare is 4.147%, while recent months suggest 1.966% and last year suggests 2.126%.",
+ "thresholds": {
+  "warn": 2.0,
+  "quarantine": 4.0
+ },
+ "needed_review": true,
+ "entered_history": true,
+ "schema": {
+  "missing": [],
+  "extra": [],
+  "changed": {},
+  "empty": [],
+  "registered": [
+   "cbd_congestion_fee"
+  ],
+  "schema_ok": true
+ },
+ "top_metrics": [
+  {
+   "metric": "negative_fare",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.04147010870659922,
+   "expected_rolling": 0.01966132040750478,
+   "expected_seasonal": 0.02125666806299597,
+   "z_r": 15.382730843171954,
+   "z_s": 9.671252753851142,
+   "c": 9.671252753851142,
+   "registry": null
+  },
+  {
+   "metric": "share_ratecodeid_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.7931777674315282,
+   "expected_rolling": 0.8399004598821458,
+   "expected_seasonal": 0.8392783674985859,
+   "z_r": 7.0605699674390525,
+   "z_s": 2.919769953657403,
+   "c": 2.919769953657403,
+   "registry": null
+  },
+  {
+   "metric": "p50_fare_amount",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 12.11,
+   "expected_rolling": 14.2,
+   "expected_seasonal": 12.8,
+   "z_r": 7.359154929577465,
+   "z_s": 2.695312500000005,
+   "c": 2.695312500000005,
+   "registry": null
+  },
+  {
+   "metric": "null_passenger_count",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.1554284527107014,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.10577118669452361,
+   "z_r": 4.716208438442328,
+   "z_s": 2.4977069964459835,
+   "c": 2.4977069964459835,
+   "registry": null
+  },
+  {
+   "metric": "null_congestion_surcharge",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.1554284527107014,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.10577118669452361,
+   "z_r": 4.716208438442328,
+   "z_s": 2.4977069964459835,
+   "c": 2.4977069964459835,
+   "registry": null
+  },
+  {
+   "metric": "null_airport_fee",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.1554284527107014,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.10577118669452361,
+   "z_r": 4.716208438442328,
+   "z_s": 2.4977069964459835,
+   "c": 2.4977069964459835,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_0",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.1554284527107014,
+   "expected_rolling": 0.10247838329033622,
+   "expected_seasonal": 0.10577118669452361,
+   "z_r": 4.716208438442328,
+   "z_s": 2.4977069964459835,
+   "c": 2.4977069964459835,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.7033767012562636,
+   "expected_rolling": 0.7451179283665692,
+   "expected_seasonal": 0.7464328312394926,
+   "z_r": 3.624522940136234,
+   "z_s": 2.4465957787639296,
+   "c": 2.4465957787639296,
+   "registry": null
+  },
+  {
+   "metric": "share_vendorid_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.216869636679744,
+   "expected_rolling": 0.23215971833898325,
+   "expected_seasonal": 0.2233611709857976,
+   "z_r": 3.128902871594028,
+   "z_s": 2.25170434563401,
+   "c": 2.25170434563401,
+   "registry": null
+  },
+  {
+   "metric": "share_vendorid_2",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.782642625256602,
+   "expected_rolling": 0.7677791249322271,
+   "expected_seasonal": 0.7766259111938622,
+   "z_r": 3.046433383586029,
+   "z_s": 2.090628779520808,
+   "c": 2.090628779520808,
+   "registry": null
+  }
+ ],
+ "not_scored": {
+  "null_cbd_congestion_fee": "not_enough_history"
+ },
+ "seasonal_unavailable": []
+}

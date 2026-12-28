@@ -1,12 +1,12 @@
 {
  "month": "2024-05",
  "decision": "ACCEPT",
- "month_score": 0.9344606089376,
+ "month_score": 1.0980547733460508,
  "worst_metric": "zero_distance",
  "reason": "Every number is close to recent months or to the same month last year.",
  "thresholds": {
-  "warn": 2.5,
-  "quarantine": 5.0
+  "warn": 2.0,
+  "quarantine": 4.0
  },
  "needed_review": false,
  "entered_history": true,
@@ -27,9 +27,9 @@
    "value": 0.013370900359924841,
    "expected_rolling": 0.022684758170004184,
    "expected_seasonal": 0.02192742655604786,
-   "z_r": 1.051398003080077,
-   "z_s": 0.9344606089376,
-   "c": 0.9344606089376,
+   "z_r": 2.363505090716675,
+   "z_s": 1.0980547733460508,
+   "c": 1.0980547733460508,
    "registry": null
   },
   {
@@ -40,22 +40,9 @@
    "value": 14.2,
    "expected_rolling": 13.5,
    "expected_seasonal": 13.5,
-   "z_r": 0.8873001990087587,
-   "z_s": 0.8873001990087587,
-   "c": 0.8873001990087587,
-   "registry": null
-  },
-  {
-   "metric": "p95_fare_amount",
-   "kind": "level",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 65.3,
-   "expected_rolling": 60.4,
-   "expected_seasonal": 62.30000000000001,
-   "z_r": 1.872752219593571,
-   "z_s": 0.6547573578358056,
-   "c": 0.6547573578358056,
+   "z_r": 0.5352418528543682,
+   "z_s": 0.5065306270125542,
+   "c": 0.5065306270125542,
    "registry": null
   },
   {
@@ -66,35 +53,22 @@
    "value": 0.0732092443458125,
    "expected_rolling": 0.07924362509742369,
    "expected_seasonal": 0.07726746990796479,
-   "z_r": 0.8319768477771428,
-   "z_s": 0.5170605835197747,
-   "c": 0.5170605835197747,
+   "z_r": 1.0292009559985638,
+   "z_s": 0.43259610112591473,
+   "c": 0.43259610112591473,
    "registry": null
   },
   {
-   "metric": "share_ratecodeid_1",
-   "kind": "ratio",
+   "metric": "p95_fare_amount",
+   "kind": "level",
    "status": "scored",
    "seasonal": "ok",
-   "value": 0.8337006519894957,
-   "expected_rolling": 0.8272916655403127,
-   "expected_seasonal": 0.8209822621850328,
-   "z_r": 0.3778158914438067,
-   "z_s": 0.6015884619208007,
-   "c": 0.3778158914438067,
-   "registry": null
-  },
-  {
-   "metric": "share_payment_type_1",
-   "kind": "ratio",
-   "status": "scored",
-   "seasonal": "ok",
-   "value": 0.7325457398331235,
-   "expected_rolling": 0.7271937509977124,
-   "expected_seasonal": 0.721914713798953,
-   "z_r": 0.3458227377975863,
-   "z_s": 0.707104571637547,
-   "c": 0.3458227377975863,
+   "value": 65.3,
+   "expected_rolling": 60.4,
+   "expected_seasonal": 62.30000000000001,
+   "z_r": 0.8335899315945895,
+   "z_s": 0.422400162201661,
+   "c": 0.422400162201661,
    "registry": null
   },
   {
@@ -105,9 +79,35 @@
    "value": 0.01315633649521877,
    "expected_rolling": 0.012368295005789046,
    "expected_seasonal": 0.012668031226452594,
-   "z_r": 0.3351189778002556,
-   "z_s": 0.33397735702041603,
-   "c": 0.33397735702041603,
+   "z_r": 0.5513523585287992,
+   "z_s": 0.3845800563061526,
+   "c": 0.3845800563061526,
+   "registry": null
+  },
+  {
+   "metric": "share_ratecodeid_2",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.034254221389627304,
+   "expected_rolling": 0.032978305311073326,
+   "expected_seasonal": 0.03536181817035892,
+   "z_r": 0.5415571628987655,
+   "z_s": 0.34061592150379794,
+   "c": 0.34061592150379794,
+   "registry": null
+  },
+  {
+   "metric": "zero_passengers",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.01067394805298734,
+   "expected_rolling": 0.011268822774789904,
+   "expected_seasonal": 0.011119637708695378,
+   "z_r": 0.3867678615732907,
+   "z_s": 0.33985018578357523,
+   "c": 0.33985018578357523,
    "registry": null
   },
   {
@@ -118,9 +118,9 @@
    "value": 0.10866921260969543,
    "expected_rolling": 0.11626135471499356,
    "expected_seasonal": 0.11887117916484616,
-   "z_r": 0.32730223552843213,
-   "z_s": 0.7276555227101711,
-   "c": 0.32730223552843213,
+   "z_r": 0.34872328548888704,
+   "z_s": 0.339480158624516,
+   "c": 0.339480158624516,
    "registry": null
   },
   {
@@ -131,9 +131,9 @@
    "value": 0.10866921260969543,
    "expected_rolling": 0.11626135471499356,
    "expected_seasonal": 0.11887117916484616,
-   "z_r": 0.32730223552843213,
-   "z_s": 0.7276555227101711,
-   "c": 0.32730223552843213,
+   "z_r": 0.34872328548888704,
+   "z_s": 0.339480158624516,
+   "c": 0.339480158624516,
    "registry": null
   },
   {
@@ -144,9 +144,9 @@
    "value": 0.10866921260969543,
    "expected_rolling": 0.11626135471499356,
    "expected_seasonal": 0.11887117916484616,
-   "z_r": 0.32730223552843213,
-   "z_s": 0.7276555227101711,
-   "c": 0.32730223552843213,
+   "z_r": 0.34872328548888704,
+   "z_s": 0.339480158624516,
+   "c": 0.339480158624516,
    "registry": null
   }
  ],

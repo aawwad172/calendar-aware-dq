@@ -1,5 +1,6 @@
 """The final test: frozen settings, resampling, and agreement with the 2024 tables."""
 
+import re
 import subprocess
 
 import numpy as np
@@ -9,6 +10,7 @@ import pytest
 from experiments.ablation import judge
 from experiments.evaluate import GENUINE, paired_f1
 from experiments.final_test import load_frozen, resampled_f1, runs
+from experiments.readme_tables import filled
 from steps.pipeline import with_frozen_settings
 from steps.s1_load import ROOT, list_months, load_config
 
@@ -51,3 +53,10 @@ def test_ablation_variants_by_hand():
     assert judge(result, {"compare": "z_s"}, setting) == {"score": 3.0, "decision": "WARN"}
     assert judge(result, {"warn_on": "either"}, setting) == {"score": 1.0, "decision": "WARN"}
     assert judge(result | {"schema_ok": False}, {}, setting)["score"] == np.inf
+
+
+def test_readme_numbers_come_from_the_tables():
+    text = (ROOT / "README.md").read_text()
+    assert filled(text) == text
+    outside = re.sub(r"<!-- begin:(\w+) -->.*?<!-- end:\1 -->", "", text, flags=re.S)
+    assert not re.search(r"\b0\.\d{2,}", outside)  # results may appear only inside the blocks

@@ -1,0 +1,110 @@
+run,month,metric,observed,compared_with,score,threshold,event_month
+ours | start,2025-01,negative_fare,0.04147010870659922,"recent months 0.019661, last year 0.021257",5.786257904036025,5.0,True
+ours | start,2025-02,negative_fare,0.05105599010270456,"recent months 0.021384, last year 0.022273",7.538922612292928,5.0,False
+ours | start,2025-04,share_vendorid_7,0.008523749714460429,"recent months 0.0012355, last year 0.0012355",7.288264913858452,5.0,False
+ours | start,2025-05,share_vendorid_7,0.013776815201732637,"recent months 0.0051821, last year 0.0051821",8.594748082613124,5.0,False
+ours | start,2025-06,share_vendorid_7,0.015631187889779224,"recent months 0.0085237, last year 0.0085237",6.7917694755572295,5.0,False
+ours | chosen,2025-01,negative_fare,0.04147010870659922,"recent months 0.019661, last year 0.021257",9.671252753851142,4.0,True
+ours | chosen,2025-02,negative_fare,0.05105599010270456,"recent months 0.021384, last year 0.022273",12.483354533599325,4.0,False
+ours | chosen,2025-04,share_vendorid_7,0.008523749714460429,"recent months 0.0012355, last year 0.0012355",5.590318467255547,4.0,False
+ours | chosen,2025-05,share_vendorid_7,0.013776815201732637,"recent months 0.0051821, last year 0.0051821",4.041471196414029,4.0,False
+ours | chosen,2025-12,negative_fare,0.011190460594015432,"recent months 0.072551, last year 0.074274",5.099260449906505,4.0,True
+"ours | chosen, no registry",2025-01,columns,,an extra column that is not in the registry,inf,4.0,True
+"ours | chosen, no registry",2025-02,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-03,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-04,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-05,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-06,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-07,columns,,an extra column that is not in the registry,inf,4.0,True
+"ours | chosen, no registry",2025-08,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-09,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-10,columns,,an extra column that is not in the registry,inf,4.0,False
+"ours | chosen, no registry",2025-11,columns,,an extra column that is not in the registry,inf,4.0,True
+"ours | chosen, no registry",2025-12,columns,,an extra column that is not in the registry,inf,4.0,True
+"ours | chosen, registry for columns only",2025-01,negative_fare,0.04147010870659922,"recent months 0.019661, last year 0.021257",9.671252753851142,4.0,True
+"ours | chosen, registry for columns only",2025-02,negative_fare,0.05105599010270456,"recent months 0.021384, last year 0.022273",12.483354533599325,4.0,False
+"ours | chosen, registry for columns only",2025-03,share_vendorid_7,0.005182067119119514,"recent months 0.00034703, last year 0.00034703",4.620296612610052,4.0,False
+"ours | chosen, registry for columns only",2025-04,share_vendorid_7,0.008523749714460429,"recent months 0.0012355, last year 0.0012355",5.590318467255547,4.0,False
+"ours | chosen, registry for columns only",2025-05,share_vendorid_7,0.013776815201732637,"recent months 0.0051821, last year 0.0051821",4.041471196414029,4.0,False
+"ours | chosen, registry for columns only",2025-12,negative_fare,0.011190460594015432,"recent months 0.072551, last year 0.074274",5.099260449906505,4.0,True
+ours | old rule,2025-01,share_payment_type_1,0.7033767012562636,"recent months 0.74512, last year 0.74643",11.672631090311905,3.0,True
+ours | old rule,2025-02,negative_fare,0.05105599010270456,"recent months 0.021384, last year 0.022273",6.388925867199123,3.0,False
+ours | old rule,2025-03,night_share,0.0928347747799473,"recent months 0.078529, last year 0.084422",3.8939888271045953,3.0,False
+ours | old rule,2025-11,negative_fare,0.09448721542127553,"recent months 0.072551, last year 0.07249",4.616185147849125,3.0,True
+B0_rules | start,2025-01,negative_fare,0.04147010870659922,limit 0.018943,2.18918125392986,1.0,True
+B0_rules | start,2025-02,null_passenger_count,0.22555619876546557,limit 0.079964,2.820714534005588,1.0,False
+B0_rules | start,2025-03,new_codes_vendorid,0.005182067119119514,limit 0.001 for codes not seen in 2022 and 2023,5.182067119119514,1.0,False
+B0_rules | start,2025-04,new_codes_vendorid,0.008523749714460429,limit 0.001 for codes not seen in 2022 and 2023,8.523749714460429,1.0,False
+B0_rules | start,2025-05,new_codes_vendorid,0.013776815201732637,limit 0.001 for codes not seen in 2022 and 2023,13.776815201732637,1.0,False
+B0_rules | start,2025-06,new_codes_vendorid,0.015631187889779224,limit 0.001 for codes not seen in 2022 and 2023,15.631187889779223,1.0,False
+B0_rules | start,2025-07,new_codes_vendorid,0.01421865249811296,limit 0.001 for codes not seen in 2022 and 2023,14.218652498112961,1.0,True
+B0_rules | start,2025-08,new_codes_vendorid,0.013227419223517252,limit 0.001 for codes not seen in 2022 and 2023,13.227419223517252,1.0,False
+B0_rules | start,2025-09,new_codes_vendorid,0.01331046820582849,limit 0.001 for codes not seen in 2022 and 2023,13.31046820582849,1.0,False
+B0_rules | start,2025-10,new_codes_vendorid,0.015209884437845064,limit 0.001 for codes not seen in 2022 and 2023,15.209884437845064,1.0,False
+B0_rules | start,2025-11,new_codes_vendorid,0.0143593935492141,limit 0.001 for codes not seen in 2022 and 2023,14.359393549214099,1.0,True
+B0_rules | start,2025-12,new_codes_vendorid,0.013337031353730981,limit 0.001 for codes not seen in 2022 and 2023,13.33703135373098,1.0,True
+B0_rules | chosen,2025-01,negative_fare,0.04147010870659922,limit 0.025258,1.6418859404473947,1.0,True
+B0_rules | chosen,2025-02,null_passenger_count,0.22555619876546557,limit 0.10662,2.115535900504191,1.0,False
+B0_rules | chosen,2025-03,new_codes_vendorid,0.005182067119119514,limit 0.001 for codes not seen in 2022 and 2023,5.182067119119514,1.0,False
+B0_rules | chosen,2025-04,new_codes_vendorid,0.008523749714460429,limit 0.001 for codes not seen in 2022 and 2023,8.523749714460429,1.0,False
+B0_rules | chosen,2025-05,new_codes_vendorid,0.013776815201732637,limit 0.001 for codes not seen in 2022 and 2023,13.776815201732637,1.0,False
+B0_rules | chosen,2025-06,new_codes_vendorid,0.015631187889779224,limit 0.001 for codes not seen in 2022 and 2023,15.631187889779223,1.0,False
+B0_rules | chosen,2025-07,new_codes_vendorid,0.01421865249811296,limit 0.001 for codes not seen in 2022 and 2023,14.218652498112961,1.0,True
+B0_rules | chosen,2025-08,new_codes_vendorid,0.013227419223517252,limit 0.001 for codes not seen in 2022 and 2023,13.227419223517252,1.0,False
+B0_rules | chosen,2025-09,new_codes_vendorid,0.01331046820582849,limit 0.001 for codes not seen in 2022 and 2023,13.31046820582849,1.0,False
+B0_rules | chosen,2025-10,new_codes_vendorid,0.015209884437845064,limit 0.001 for codes not seen in 2022 and 2023,15.209884437845064,1.0,False
+B0_rules | chosen,2025-11,new_codes_vendorid,0.0143593935492141,limit 0.001 for codes not seen in 2022 and 2023,14.359393549214099,1.0,True
+B0_rules | chosen,2025-12,new_codes_vendorid,0.013337031353730981,limit 0.001 for codes not seen in 2022 and 2023,13.33703135373098,1.0,True
+B1_knn | start,2025-01,max_airport_fee,6.75,past months 1.25 to 1.75,3.119083148610782,1.0,True
+B1_knn | start,2025-06,min_mta_tax,-21.74,past months -0.55 to -0.5,129.52783098504327,1.0,False
+B1_knn | start,2025-07,max_mta_tax,5243.38,past months 3.3 to 53.16,33.97302635627303,1.0,True
+B1_knn | chosen,2025-01,max_airport_fee,6.75,past months 1.25 to 1.75,3.119083148610782,0.8,True
+B1_knn | chosen,2025-02,max_airport_fee,6.75,past months 1.25 to 6.75,0.9219842554869095,0.8,False
+B1_knn | chosen,2025-03,std_vendorid,0.5490765250558118,past months 0.41976 to 0.50214,0.8612379312276823,0.8,False
+B1_knn | chosen,2025-05,std_vendorid,0.7239394131204421,past months 0.41976 to 0.62597,0.8861271460771667,0.8,False
+B1_knn | chosen,2025-06,min_mta_tax,-21.74,past months -0.55 to -0.5,129.52783098504327,0.8,False
+B1_knn | chosen,2025-07,max_mta_tax,5243.38,past months 3.3 to 53.16,33.97302635627303,0.8,True
+B1_yoy | start,2025-01,share_vendorid_7,0.0003470277904228387,past yearly changes 0 to 6.2698e-05,3.2374197095563155,1.0,True
+B1_yoy | start,2025-02,share_vendorid_7,0.0012354848006019773,past yearly changes 0 to 0.00034703,2.1060260701287286,1.0,False
+B1_yoy | start,2025-03,share_vendorid_7,0.005182067119119514,past yearly changes 0 to 0.0012355,2.0406557766402527,1.0,False
+B1_yoy | start,2025-04,share_vendorid_7,0.008523749714460429,past yearly changes 0 to 0.0051821,1.0747585967452224,1.0,False
+B1_yoy | start,2025-05,negative_total,0.011353201609834863,past yearly changes 0.0029691 to 0.0074281,1.4019981727309658,1.0,False
+B1_yoy | start,2025-10,share_payment_type_4,0.00010177437704133457,past yearly changes 0.0043679 to 0.0092578,1.0906657337998449,1.0,False
+B1_yoy | start,2025-11,share_payment_type_4,-0.004948621821186723,past yearly changes 0.00010177 to 0.0092578,1.1644659231132413,1.0,True
+B1_yoy | start,2025-12,negative_total,-0.007865581024177674,past yearly changes 0.0029691 to 0.013744,1.3514010281715492,1.0,True
+B1_yoy | chosen,2025-01,share_vendorid_7,0.0003470277904228387,past yearly changes 0 to 6.2698e-05,3.2374197095563155,0.8,True
+B1_yoy | chosen,2025-02,share_vendorid_7,0.0012354848006019773,past yearly changes 0 to 0.00034703,2.1060260701287286,0.8,False
+B1_yoy | chosen,2025-03,share_vendorid_7,0.005182067119119514,past yearly changes 0 to 0.0012355,2.0406557766402527,0.8,False
+B1_yoy | chosen,2025-04,share_vendorid_7,0.008523749714460429,past yearly changes 0 to 0.0051821,1.0747585967452224,0.8,False
+B1_yoy | chosen,2025-05,negative_total,0.011353201609834863,past yearly changes 0.0029691 to 0.0074281,1.4019981727309658,0.8,False
+B1_yoy | chosen,2025-06,share_vendorid_7,0.015631187889779224,past yearly changes 0 to 0.013777,0.8805273374243086,0.8,False
+B1_yoy | chosen,2025-07,share_payment_type_5,-6.500042412776743e-07,past yearly changes -5.6911e-07 to 6.5e-07,0.9083511013537883,0.8,True
+B1_yoy | chosen,2025-09,share_ratecodeid_99,0.009831999133633253,past yearly changes -0.00096248 to 0.0085189,0.8639737994204384,0.8,False
+B1_yoy | chosen,2025-10,share_payment_type_4,0.00010177437704133457,past yearly changes 0.0043679 to 0.0092578,1.0906657337998449,0.8,False
+B1_yoy | chosen,2025-11,share_payment_type_4,-0.004948621821186723,past yearly changes 0.00010177 to 0.0092578,1.1644659231132413,0.8,True
+B1_yoy | chosen,2025-12,negative_total,-0.007865581024177674,past yearly changes 0.0029691 to 0.013744,1.3514010281715492,0.8,True
+B2_avh_simplified | chosen,2025-01,negative_fare,0.04147010870659922,mean of past months 0.011322,5.638950706787212,4.0,True
+B2_avh_simplified | chosen,2025-02,negative_fare,0.05105599010270456,mean of past months 0.012136,5.325460205718872,4.0,False
+B2_avh_simplified | chosen,2025-03,share_vendorid_7,0.005182067119119514,mean of past months 4.3295e-05,11.254008029443682,4.0,False
+B2_avh_simplified | chosen,2025-04,share_vendorid_7,0.008523749714460429,mean of past months 0.00017506,7.605320036773205,4.0,False
+B2_avh_simplified | chosen,2025-05,share_vendorid_7,0.013776815201732637,mean of past months 0.00038378,7.387500445958101,4.0,False
+B2_avh_simplified | chosen,2025-06,share_vendorid_7,0.015631187889779224,mean of past months 0.00071044,5.236534754251869,4.0,False
+B3_prophet | start,2025-01,negative_fare,0.04147010870659922,forecast 0.022256,10.753237466282386,1.0,True
+B3_prophet | start,2025-02,negative_fare,0.05105599010270456,forecast 0.024848,3.6121094833939393,1.0,False
+B3_prophet | start,2025-03,share_vendorid_7,0.005182067119119514,forecast 0.00026585,3.701552024491178,1.0,False
+B3_prophet | start,2025-04,share_vendorid_7,0.008523749714460429,forecast 0.0010058,3.183723356053626,1.0,False
+B3_prophet | start,2025-05,share_vendorid_7,0.013776815201732637,forecast 0.0018409,3.5015328981777865,1.0,False
+B3_prophet | start,2025-06,share_vendorid_7,0.015631187889779224,forecast 0.0030491,2.536687947393375,1.0,False
+B3_prophet | start,2025-07,share_vendorid_7,0.01421865249811296,forecast 0.003975,1.6790716403091197,1.0,True
+B3_prophet | start,2025-08,negative_fare,0.07307900106628511,forecast 0.040378,1.7325690769256277,1.0,False
+B3_prophet | start,2025-09,share_ratecodeid_99,0.020170476933155965,forecast 0.014696,1.4302475602089832,1.0,False
+B3_prophet | start,2025-10,share_payment_type_2,0.09011224289571271,forecast 0.071199,2.5747883583169338,1.0,False
+B3_prophet | start,2025-11,share_payment_type_4,0.01619679708732199,forecast 0.027464,3.233080492778701,1.0,True
+B3_prophet | start,2025-12,negative_fare,0.011190460594015432,forecast 0.082206,7.031925729648017,1.0,True
+B3_prophet | chosen,2025-01,negative_fare,0.04147010870659922,forecast 0.022256,14.931403933286008,3.0,True
+B3_prophet | chosen,2025-02,negative_fare,0.05105599010270456,forecast 0.024848,3.8794519339900653,3.0,False
+B3_prophet | chosen,2025-03,share_vendorid_7,0.005182067119119514,forecast 0.00026585,5.936384361305087,3.0,False
+B3_prophet | chosen,2025-04,share_vendorid_7,0.008523749714460429,forecast 0.0010058,4.038925866365719,3.0,False
+B3_prophet | chosen,2025-05,share_vendorid_7,0.013776815201732637,forecast 0.0018409,4.103422689881125,3.0,False
+B3_prophet | chosen,2025-11,share_payment_type_4,0.01619679708732199,forecast 0.027464,3.774624153244843,3.0,True
+B3_prophet | chosen,2025-12,negative_fare,0.011190460594015432,forecast 0.082206,7.398208401764695,3.0,True

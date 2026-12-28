@@ -1,0 +1,159 @@
+{
+ "month": "2025-05",
+ "decision": "QUARANTINE",
+ "month_score": 4.041471196414029,
+ "worst_metric": "share_vendorid_7",
+ "reason": "The share of trips with VendorID 7 is 1.378%, while recent months suggest 0.518% and last year suggests 0.518%.",
+ "thresholds": {
+  "warn": 2.0,
+  "quarantine": 4.0
+ },
+ "needed_review": true,
+ "entered_history": true,
+ "schema": {
+  "missing": [],
+  "extra": [],
+  "changed": {},
+  "empty": [],
+  "registered": [
+   "cbd_congestion_fee"
+  ],
+  "schema_ok": true
+ },
+ "top_metrics": [
+  {
+   "metric": "share_vendorid_7",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.013776815201732637,
+   "expected_rolling": 0.005182067119119514,
+   "expected_seasonal": 0.005182067119119514,
+   "z_r": 4.041471196414029,
+   "z_s": 4.131771926426387,
+   "c": 4.041471196414029,
+   "registry": null
+  },
+  {
+   "metric": "negative_total",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.024509538105053633,
+   "expected_rolling": 0.016569780836266604,
+   "expected_seasonal": 0.017357822325696326,
+   "z_r": 3.4935443271822706,
+   "z_s": 2.4874511811217945,
+   "c": 2.4874511811217945,
+   "registry": null
+  },
+  {
+   "metric": "negative_fare",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.07083557916262417,
+   "expected_rolling": 0.050352487191988336,
+   "expected_seasonal": 0.05013193791574323,
+   "z_r": 1.9375227665433257,
+   "z_s": 2.1608516041303703,
+   "c": 1.9375227665433257,
+   "registry": null
+  },
+  {
+   "metric": "p50_duration_min",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 13.916666666666666,
+   "expected_rolling": 12.466666666666667,
+   "expected_seasonal": 13.316666666666665,
+   "z_r": 1.287128859352322,
+   "z_s": 1.141143616093935,
+   "c": 1.141143616093935,
+   "registry": null
+  },
+  {
+   "metric": "zero_distance",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.030732962458445354,
+   "expected_rolling": 0.02502185027369835,
+   "expected_seasonal": 0.015707992463619008,
+   "z_r": 1.110780984139344,
+   "z_s": 1.6641411917494515,
+   "c": 1.110780984139344,
+   "registry": null
+  },
+  {
+   "metric": "night_share",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.0909778095732761,
+   "expected_rolling": 0.08512518228292434,
+   "expected_seasonal": 0.07909080153131315,
+   "z_r": 0.9936962660370979,
+   "z_s": 3.123251077511974,
+   "c": 0.9936962660370979,
+   "registry": null
+  },
+  {
+   "metric": "total_mismatch",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.3624858853031842,
+   "expected_rolling": 0.33388569152648434,
+   "expected_seasonal": 0.3265002499912498,
+   "z_r": 0.7315048230553199,
+   "z_s": 0.7339183423107966,
+   "c": 0.7315048230553199,
+   "registry": null
+  },
+  {
+   "metric": "p50_trip_distance",
+   "kind": "level",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 1.89,
+   "expected_rolling": 1.8,
+   "expected_seasonal": 1.85,
+   "z_r": 1.0239956309519724,
+   "z_s": 0.6752308445449773,
+   "c": 0.6752308445449773,
+   "registry": null
+  },
+  {
+   "metric": "share_ratecodeid_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.6869567679222622,
+   "expected_rolling": 0.7303098802725781,
+   "expected_seasonal": 0.7367188667217611,
+   "z_r": 0.6204100403626476,
+   "z_s": 0.9395041941284865,
+   "c": 0.6204100403626476,
+   "registry": null
+  },
+  {
+   "metric": "share_payment_type_1",
+   "kind": "ratio",
+   "status": "scored",
+   "seasonal": "ok",
+   "value": 0.6189592636511032,
+   "expected_rolling": 0.6530110190150056,
+   "expected_seasonal": 0.6583630078504166,
+   "z_r": 0.6040335396830795,
+   "z_s": 0.8370615994266093,
+   "c": 0.6040335396830795,
+   "registry": null
+  }
+ ],
+ "not_scored": {},
+ "seasonal_unavailable": [
+  "null_cbd_congestion_fee"
+ ]
+}

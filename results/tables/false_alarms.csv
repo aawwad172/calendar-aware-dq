@@ -1,0 +1,16 @@
+run,false_alarms,months,false_alarms_event_months,event_months,false_alarms_other_months,other_months
+ours | start,5,12,1,4,4,8
+ours | chosen,5,12,2,4,3,8
+"ours | chosen, no registry",12,12,4,4,8,8
+"ours | chosen, registry for columns only",6,12,2,4,4,8
+ours | old rule,4,12,2,4,2,8
+B0_rules | start,12,12,4,4,8,8
+B0_rules | chosen,12,12,4,4,8,8
+B1_knn | start,3,12,2,4,1,8
+B1_knn | chosen,6,12,2,4,4,8
+B1_yoy | start,8,12,3,4,5,8
+B1_yoy | chosen,11,12,4,4,7,8
+B2_avh_simplified | start,0,12,0,4,0,8
+B2_avh_simplified | chosen,6,12,1,4,5,8
+B3_prophet | start,12,12,4,4,8,8
+B3_prophet | chosen,7,12,3,4,4,8
