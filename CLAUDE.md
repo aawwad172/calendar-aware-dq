@@ -12,7 +12,8 @@ The full design is in `PLAN.md`; deviations are in `DECISIONS.md`.
 - Score and report: `.venv/bin/python -m steps.pipeline`
 - Notebook 1: `.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/1_pipeline.ipynb`
 - Damaged copies: `.venv/bin/python -m experiments.corrupt` (840 copies, cached; add `--quick` for a few)
-- Tune our method on 2024: `.venv/bin/python -m experiments.evaluate` (add `--quick` for 3 months, 5 scenarios)
+- Prophet forecasts: `.venv/bin/python -m experiments.baseline_prophet` (cached)
+- Tune and compare all methods on 2024: `.venv/bin/python -m experiments.evaluate` (about 1 minute; add `--quick` for 3 months, 5 scenarios)
 - Check C: `.venv/bin/python -m tests.save_results test_check_c check_c`
 - Notebook 2: not built yet (stage 6)
 
@@ -31,7 +32,9 @@ Python comes from pyenv (`.python-version`). Never install Python globally.
 - `steps/s6_report.py` JSON and Markdown report per month
 - `steps/pipeline.py` all steps in time order
 - `experiments/corrupt.py` damage a month in memory, cache only its profile
-- `experiments/evaluate.py` paired F1 and other measures, tuning of our method
+- `experiments/evaluate.py` scores, tunes and compares every method
+- `experiments/baseline_rules.py` (rules in `baseline_rules.yaml`), `baseline_knn.py`, `baseline_avh.py`, `baseline_prophet.py`
+- `experiments/freeze.py` write `frozen_settings.yaml` once
 - `experiments/questions_2024.py` answers three questions about the 2024 data
 - `notebooks/1_pipeline.ipynb` runs the pipeline and shows results
 - `tests/` pytest tests, no internet needed
@@ -44,7 +47,8 @@ Planned files are listed in `PLAN.md` section 2.
 - 2025 may not be scored until the settings are frozen (`last_scored_month` in `config.yaml`).
 - Never edit files in `data/raw/`.
 - Describe `total_mismatch` as "total differs from the sum of its parts", never as an error.
-- Tune on 2024 only. Do not retune after seeing 2025.
+- Tune on 2024 only. Never edit `results/tables/frozen_settings.yaml`. Do not retune after seeing 2025.
+- Do not change a baseline because it does better or worse than ours. Label B2 "simplified".
 - No hand-typed numbers: every reported number comes from code and is saved in `results/tables/`. Name the file next to it.
 - The detector (`steps/`) never reads `events.yaml`.
 - Every method gets the same inputs.
@@ -56,5 +60,5 @@ Small plain functions, type hints, short docstrings, settings in YAML, no logic 
 Never name a file `profile.py`.
 
 ## Status
-- Done: stages 0 to 4. Settings are NOT frozen yet.
-- Next: stage 5 (baselines B0 to B3, then freeze and commit the settings)
+- Done: stages 0 to 5. Settings are frozen. 2025 is still locked.
+- Next: stage 6 (2025 results, ablation, figures, notebook 2), only when Ahmad says so

@@ -1,0 +1,14 @@
+ours:
+  k_spread: 6
+  floor_scale: 1.0
+  tau_q: 4.0
+B0_rules:
+  tolerance: 2.0
+B1_knn:
+  threshold: 0.8
+B2_avh_simplified:
+  floor_scale: 0.25
+  limit: 4.0
+B3_prophet:
+  floor_scale: 0.5
+  threshold: 3.0

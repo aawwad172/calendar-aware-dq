@@ -138,6 +138,28 @@ def registry_cover(month: str, registry: list[dict]) -> dict[str, str]:
     }
 
 
+def comparable_metrics(profile: pd.Series, month: str,
+                       history: pd.DataFrame) -> dict[str, tuple[str, float, pd.Series]]:
+    """Scored metrics of a month: name -> (kind, value, known past values).
+
+    Refuses a history that contains `month` or anything later.
+    """
+    if len(history) and history.index.max() >= month:
+        raise ValueError(f"history for {month} contains {history.index.max()}")
+    table = fill_absent_codes(pd.concat([history.sort_index(), profile.to_frame(month).T]))
+    result = {}
+    for name in table.columns:
+        info = metric_info(name)
+        if not info or not info["scored"]:
+            continue
+        if name.startswith("share_") and not table[name].any():
+            continue  # a code that has not been seen up to this month
+        if table[name].isna().all():
+            continue  # a column that has not existed up to this month
+        result[name] = (info["kind"], float(table[name].iloc[-1]), table[name].iloc[:-1].dropna())
+    return result
+
+
 def score_month(profile: pd.Series, month: str, history: pd.DataFrame, registry: list[dict],
                 config: dict, references: dict | None = None) -> dict:
     """Score every metric of one month and the month itself.
@@ -148,27 +170,16 @@ def score_month(profile: pd.Series, month: str, history: pd.DataFrame, registry:
     the same month, history and window settings, for example many damaged copies of one month.
     """
     check_scoring_allowed(month, config)
-    if len(history) and history.index.max() >= month:
-        raise ValueError(f"history for {month} contains {history.index.max()}")
-    table = fill_absent_codes(pd.concat([history.sort_index(), profile.to_frame(month).T]))
     covered = registry_cover(month, registry)
     references = {} if references is None else references
 
     rows = {}
-    for name in table.columns:
-        info = metric_info(name)
-        if not info or not info["scored"]:
-            continue
-        if name.startswith("share_") and not table[name].any():
-            continue  # a code that has not been seen up to this month
-        if table[name].isna().all():
-            continue  # a column that has not existed up to this month
-        past = table[name].iloc[:-1].dropna()
+    for name, (kind, value, past) in comparable_metrics(profile, month, history).items():
         if name not in references and len(past) >= MIN_PAST_VALUES:
-            references[name] = metric_reference(month, past, info["kind"], config["detector"])
-        rows[name] = score_metric(float(table[name].iloc[-1]), month, past, info["kind"],
-                                  config["detector"], references.get(name))
-        rows[name] |= {"kind": info["kind"], "registry": covered.get(name)}
+            references[name] = metric_reference(month, past, kind, config["detector"])
+        rows[name] = score_metric(value, month, past, kind, config["detector"],
+                                  references.get(name))
+        rows[name] |= {"kind": kind, "registry": covered.get(name)}
 
     columns = ["kind", "status", "seasonal", "value", "expected_rolling", "expected_seasonal",
                "z_r", "z_s", "c", "registry"]

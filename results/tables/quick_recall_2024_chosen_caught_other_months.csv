@@ -1,0 +1,6 @@
+scenario,ours,B0_rules,B1_knn,B2_avh_simplified,B3_prophet
+null_fare_10,2.0,2.0,0.0,2.0,1.0
+km_10,0.0,0.0,2.0,0.0,1.0
+cents_01,0.0,0.0,0.0,0.0,0.0
+duplicate_10,2.0,2.0,0.0,2.0,1.0
+drop_column,2.0,2.0,2.0,2.0,1.0

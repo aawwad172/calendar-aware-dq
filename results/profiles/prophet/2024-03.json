@@ -1,0 +1,202 @@
+{
+ "rows_per_day": {
+  "forecast": 11.600339164835711,
+  "half_width": 0.054081349233936926
+ },
+ "days_missing": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_passenger_count": {
+  "forecast": 0.04036188055540224,
+  "half_width": 0.013464425656633534
+ },
+ "null_trip_distance": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_fare_amount": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_total_amount": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_payment_type": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_pulocationid": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_dolocationid": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "null_congestion_surcharge": {
+  "forecast": 0.04036188055540224,
+  "half_width": 0.013464425656633534
+ },
+ "null_airport_fee": {
+  "forecast": 0.04036188055540224,
+  "half_width": 0.013464425656633534
+ },
+ "negative_fare": {
+  "forecast": 0.01336867669613194,
+  "half_width": 0.0004053289343794609
+ },
+ "negative_total": {
+  "forecast": 0.01232725439440695,
+  "half_width": 0.00024631841171747926
+ },
+ "zero_distance": {
+  "forecast": 0.021055996960092974,
+  "half_width": 0.0058955273683653645
+ },
+ "dropoff_before_pickup": {
+  "forecast": -3.846496332304848e-05,
+  "half_width": 0.00019039295518441665
+ },
+ "pickup_outside_month": {
+  "forecast": 8.674048901799175e-06,
+  "half_width": 3.966010594840392e-05
+ },
+ "speed_over_100": {
+  "forecast": 1.1925673002948867e-06,
+  "half_width": 0.00034390469768432646
+ },
+ "zero_passengers": {
+  "forecast": 0.011947614829590477,
+  "half_width": 0.0014691931771133012
+ },
+ "bad_pickup_zone": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "bad_dropoff_zone": {
+  "forecast": 0.0,
+  "half_width": 1.9682698534442707e-09
+ },
+ "total_mismatch": {
+  "forecast": 0.2510036500632107,
+  "half_width": 0.018775038227248575
+ },
+ "night_share": {
+  "forecast": 0.07719631070498441,
+  "half_width": 0.006498240715557525
+ },
+ "p50_trip_distance": {
+  "forecast": 1.7085188974900707,
+  "half_width": 0.02306882239168262
+ },
+ "p95_trip_distance": {
+  "forecast": 13.342236612901232,
+  "half_width": 0.5867276822696041
+ },
+ "p50_fare_amount": {
+  "forecast": 15.195571834853613,
+  "half_width": 1.281056418296557
+ },
+ "p95_fare_amount": {
+  "forecast": 75.56937955033669,
+  "half_width": 8.19896511792922
+ },
+ "p50_tip_amount": {
+  "forecast": 3.0417965294193583,
+  "half_width": 0.2078109187256083
+ },
+ "p95_tip_amount": {
+  "forecast": 12.22650672645596,
+  "half_width": 0.6465791694013774
+ },
+ "p50_total_amount": {
+  "forecast": 22.17277245444359,
+  "half_width": 1.3733291108019632
+ },
+ "p95_total_amount": {
+  "forecast": 85.08720552342957,
+  "half_width": 4.722987367310303
+ },
+ "p50_duration_min": {
+  "forecast": 12.486748620882938,
+  "half_width": 0.6386741118873944
+ },
+ "p95_duration_min": {
+  "forecast": 41.77849220738658,
+  "half_width": 2.926642303087263
+ },
+ "duplicate_share": {
+  "forecast": 1.4878476336576448e-07,
+  "half_width": 2.1223512610974964e-07
+ },
+ "share_vendorid_1": {
+  "forecast": 0.24509599271798552,
+  "half_width": 0.01749073521589345
+ },
+ "share_vendorid_2": {
+  "forecast": 0.753493544732743,
+  "half_width": 0.01691086804826203
+ },
+ "share_vendorid_5": {
+  "forecast": -3.083148051103982e-06,
+  "half_width": 4.126686357632495e-06
+ },
+ "share_vendorid_6": {
+  "forecast": -0.0002317877699861519,
+  "half_width": 0.0007439291940296514
+ },
+ "share_ratecodeid_1": {
+  "forecast": 0.883547381444206,
+  "half_width": 0.007038390228213232
+ },
+ "share_ratecodeid_2": {
+  "forecast": 0.03312814292742674,
+  "half_width": 0.001918686873758695
+ },
+ "share_ratecodeid_3": {
+  "forecast": 0.0033028429524063142,
+  "half_width": 0.00045335855954720724
+ },
+ "share_ratecodeid_4": {
+  "forecast": 0.0023574078566888455,
+  "half_width": 0.00033630000731556687
+ },
+ "share_ratecodeid_5": {
+  "forecast": 0.0036623008975299135,
+  "half_width": 0.0019526609087700375
+ },
+ "share_ratecodeid_6": {
+  "forecast": -2.9085433548124953e-06,
+  "half_width": 4.166259499726341e-06
+ },
+ "share_ratecodeid_99": {
+  "forecast": 0.009169187929822792,
+  "half_width": 0.0008844556451208631
+ },
+ "share_payment_type_0": {
+  "forecast": 0.04036188055540224,
+  "half_width": 0.013464425656633534
+ },
+ "share_payment_type_1": {
+  "forecast": 0.7802138760728996,
+  "half_width": 0.009262623410747961
+ },
+ "share_payment_type_2": {
+  "forecast": 0.13819502245928347,
+  "half_width": 0.004718651932525672
+ },
+ "share_payment_type_3": {
+  "forecast": 0.006853886798399318,
+  "half_width": 0.000714183015988351
+ },
+ "share_payment_type_4": {
+  "forecast": 0.01733905136947397,
+  "half_width": 0.0015183942562406096
+ },
+ "share_payment_type_5": {
+  "forecast": 7.43604086956646e-09,
+  "half_width": 2.2281113652634867e-07
+ }
+}

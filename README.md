@@ -2,7 +2,7 @@
 
 New York City publishes one file of yellow taxi trips per month. A file can be **damaged** (missing days, wrong units, empty values). It can also look strange for a **genuine** reason (a holiday, a new city fee). This project tells the two apart, so bad files are stopped and good ones are not.
 
-> Work in progress: the pipeline runs, but the comparison with other methods is not built yet. Results will be added when they have been computed.
+> Work in progress: all methods are tuned on 2024, but the final test on 2025 has not been run. Results will be added when they have been computed.
 
 ## How it works
 
@@ -54,10 +54,11 @@ For now, scoring stops at December 2024. The year 2025 is the final test, so it 
 
 ```bash
 .venv/bin/python -m experiments.corrupt      # 840 damaged copies, a few minutes
-.venv/bin/python -m experiments.evaluate     # tune on 2024, under a minute
+.venv/bin/python -m experiments.baseline_prophet   # forecasts for one of the baselines, under a minute
+.venv/bin/python -m experiments.evaluate     # tune and compare all methods on 2024, about a minute
 ```
 
-The first command damages copies of each month in memory, for example by emptying 10% of the fares, and keeps only their profiles. The second measures how many damaged copies are caught and how many good months are flagged by mistake. Add `--quick` to either one for a short trial. Results go to `results/tables/`.
+The first command damages copies of each month in memory, for example by emptying 10% of the fares, and keeps only their profiles. The last one measures, for our method and four others, how many damaged copies are caught and how many good months are flagged by mistake. Add `--quick` to `corrupt` or `evaluate` for a short trial. Results go to `results/tables/`.
 
 ## Folders
 

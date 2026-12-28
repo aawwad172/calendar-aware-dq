@@ -171,6 +171,7 @@ Multiply every floor by `floor_scale` from the config.
 
 **Seasonal reference.**
 - `expected_S(t)` = x(t-12) + median of the last `k_level` values - median of x(t-13) ... x(t-12-k_level).
+- Known limit, kept on purpose: when a level change happened between the year-ago window and x(t-12), it is counted twice. This raised the January and February 2024 expectations of `p95_fare_amount`.
 - `spread_S` = 1.4826 x MAD of the last `k_spread` past errors `x(u) - expected_S(u)`, for u < t, + floor. The MAD is measured around the median of those same past errors.
 - `z_S` = |x - expected_S| / spread_S.
 - With fewer than `n_min` past errors, use `spread_R`.
@@ -310,7 +311,12 @@ Do not use one pooled F1 as the main number. With 420 corrupted copies against 1
 - Seconds per month for profiling and for scoring.
 - Paired F1 with and without the two schema scenarios, since those are caught by the schema check alone.
 
-**Tuning, on 2024 only.** Pick the settings with the best paired F1. Break ties by fewer false alarms, then by the higher threshold.
+**Tuning, on 2024 only.** This rule is the same for every method. It replaced the first rule on 2026-12-28, after the 2024 results of our method were seen, and before any baseline was built or any 2025 month was scored.
+1. Take all settings within 0.01 of that method's best paired F1.
+2. Pick the one with the fewest genuine months needing a review. For a baseline without a WARN level, a review is a genuine month it flags.
+3. Break ties by fewer false alarms, then by the higher threshold.
+
+Reason: the first rule (best paired F1, then fewer false alarms, then the higher threshold) chose settings for our method that sent 11 of 12 genuine months to a person, for a lead of 0.006 over settings that need 6. The first rule's choice for our method (`k_spread` 3, `floor_scale` 2, `tau_q` 3) is kept, and both are reported on 2025.
 
 | Method | Grid |
 | --- | --- |

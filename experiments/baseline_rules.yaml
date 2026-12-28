@@ -1,0 +1,30 @@
+# B0: static rules, written once from 2022 and 2023 and never updated.
+# Limit of a violation share = tolerance x its highest month in those years, at least min_limit.
+min_limit: 0.001
+violation_shares:
+  - null_passenger_count
+  - null_trip_distance
+  - null_fare_amount
+  - null_total_amount
+  - null_payment_type
+  - null_pulocationid
+  - null_dolocationid
+  - null_congestion_surcharge
+  - null_airport_fee
+  - null_cbd_congestion_fee
+  - negative_fare
+  - negative_total
+  - zero_distance
+  - dropoff_before_pickup
+  - pickup_outside_month
+  - speed_over_100
+  - zero_passengers
+  - bad_pickup_zone
+  - bad_dropoff_zone
+  - total_mismatch
+  - duplicate_share
+  - days_missing_share          # days without trips / days in the month
+# Codes never seen in 2022 and 2023: their total share is a violation share
+known_codes: [vendorid, ratecodeid, payment_type]
+# Trips per day must stay between these multiples of the lowest and highest month
+rows_per_day: {low: 0.8, high: 1.2}

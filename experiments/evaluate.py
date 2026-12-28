@@ -1,4 +1,4 @@
-"""Score genuine and damaged months, measure how well a method separates them, and tune ours.
+"""Score genuine and damaged months with every method, tune each one, and compare them.
 
 Every method is reduced to one table with the columns month, scenario and score, where the
 scenario of an untouched month is 'genuine'. A schema problem has an infinite score.
@@ -12,11 +12,16 @@ from itertools import product
 import duckdb
 import numpy as np
 import pandas as pd
+import yaml
 from sklearn.metrics import average_precision_score
 
+from experiments.baseline_avh import score_avh
+from experiments.baseline_knn import score_knn
+from experiments.baseline_prophet import forecast_month, score_prophet
+from experiments.baseline_rules import THRESHOLD, score_rules
 from experiments.corrupt import SCHEMA_CHANGES, experiment_scope, load_copies, scenarios
 from steps.s1_load import ROOT, list_months, load_config, month_path
-from steps.s2_schema import check_schema, column_families, load_registry
+from steps.s2_schema import check_schema, column_families, load_registry, reference_schema
 from steps.s3_profile import load_profiles
 from steps.s4_score import check_scoring_allowed, months_before, score_month
 
@@ -77,7 +82,7 @@ def recall_by_scenario(scores: pd.DataFrame, threshold: float, config: dict) -> 
     return table.loc[[s for s in listed if s in table.index]]
 
 
-# ---------- our method ----------
+# ---------- one scoring function for every method ----------
 
 def with_detector(config: dict, **changes) -> dict:
     """A copy of the config with other detector settings. tau_w stays half of tau_q."""
@@ -87,93 +92,142 @@ def with_detector(config: dict, **changes) -> dict:
     return changed
 
 
-def score_ours_month(month: str, names: list[str], settings: list[dict], config: dict,
-                     keep_metrics: bool = False) -> list[dict]:
-    """Score one genuine month and its damaged copies under several (k_spread, floor_scale) pairs.
+def cut_off(method: str, setting: dict, config: dict) -> float:
+    """Score from which a month is quarantined. Ours uses >=, the baselines use >."""
+    if method == "ours":
+        return setting["tau_q"]
+    limit = THRESHOLD if method == "B0_rules" else setting[config["experiments"]["methods"][method]["threshold"]]
+    return float(np.nextafter(limit, np.inf))
 
-    With the `reviewed` policy every genuine month is released, so the history is every genuine
-    month before this one, whatever the settings are.
+
+def score_settings(method: str, config: dict) -> list[dict]:
+    """The combinations of settings that change scores. A threshold does not, except in B0."""
+    described = config["experiments"]["methods"][method]
+    grid = {k: v for k, v in described["grid"].items()
+            if k != described["threshold"] or method == "B0_rules"}
+    return [dict(zip(grid, values)) for values in product(*grid.values())]
+
+
+def load_candidates(month: str, names: list[str], config: dict) -> dict[str, tuple[dict, pd.Series]]:
+    """The genuine month and its damaged copies: name -> (columns, profile)."""
+    with duckdb.connect() as con:
+        columns = column_families(month_path(month), con)
+    genuine = load_profiles(list_months(config["months"]["history"]["start"], month)).loc[month].dropna()
+    copies = {n: (c["columns"], pd.Series(c["profile"])) for n, c in load_copies(month, names, config).items()}
+    return {GENUINE: (columns, genuine)} | copies
+
+
+def score_method_month(method: str, month: str, names: list[str], settings: list[dict],
+                       config: dict, keep_metrics: bool = False) -> list[dict]:
+    """Score one genuine month and its damaged copies under several settings.
+
+    The history is every genuine month before this one. That is what the baselines may use, and
+    also what the `reviewed` policy gives our method, whatever its settings are.
     """
     check_scoring_allowed(month, config)
     if config["detector"]["history_policy"] != "reviewed":
         raise ValueError("this shortcut is only right for the reviewed policy")
-    profiles = load_profiles(list_months(config["months"]["history"]["start"], month))
-    history = profiles.loc[:months_before(month, 1)]
+    history = load_profiles(list_months(config["months"]["history"]["start"], months_before(month, 1)))
+    rules_years = history.loc[:config["months"]["history"]["end"]]
     registry = load_registry()
-
-
-    with duckdb.connect() as con:
-        columns = {GENUINE: column_families(month_path(month), con)}
-    candidates = {GENUINE: profiles.loc[month].dropna()}
-    for name, content in load_copies(month, names, config).items():
-        columns[name], candidates[name] = content["columns"], pd.Series(content["profile"])
-    schema_ok = {n: check_schema(c, month, registry)["schema_ok"] for n, c in columns.items()}
-
-    rows, references = [], {}
+    forecasts = forecast_month(month, config) if method == "B3_prophet" else {}
+    rows, stores = [], {}
     for setting in settings:
-        changed = with_detector(config, **setting)
-        shared = references.setdefault(setting["k_spread"], {})
-        for name, profile in candidates.items():
-            result = score_month(profile, month, history, registry, changed, shared)
-            row = setting | {
-                "month": month, "scenario": name,
-                "score": result["score"] if schema_ok[name] else np.inf,
-                "highest_c": result["metrics"]["c"].max(),
-                "worst_metric": result["worst_metric"],
-                "scored_metrics": int((result["metrics"]["status"] == "scored").sum()),
-            }
-            rows.append(row | ({"metrics": result["metrics"]} if keep_metrics else {}))
+        changed = with_detector(config, **{k: v for k, v in setting.items() if k in config["detector"]})
+        store = stores.setdefault(setting.get("k_spread"), {})
+        for name, (columns, profile) in load_candidates_cached(month, tuple(names), config).items():
+            extra = {}
+            if method == "ours":
+                result = score_month(profile, month, history, registry, changed, store)
+                score, metric = result["score"], result["worst_metric"]
+                extra = {"highest_c": result["metrics"]["c"].max()}
+                if keep_metrics:
+                    extra["metrics"] = result["metrics"]
+                schema_ok = check_schema(columns, month, registry)["schema_ok"]
+            else:
+                # Baselines: a missing required column is a quarantine, an extra one is ignored
+                schema_ok = set(reference_schema()) <= set(columns)
+                if method == "B0_rules":
+                    score, metric = score_rules(profile, month, rules_years, setting["tolerance"])
+                elif method == "B1_knn":
+                    score, metric = score_knn(profile, history, store)
+                elif method == "B2_avh_simplified":
+                    score, metric = score_avh(profile, month, history, changed["detector"])
+                else:
+                    score, metric = score_prophet(profile, month, history, forecasts,
+                                                  changed["detector"], config["seed"])
+            rows.append(setting | {"month": month, "scenario": name,
+                                   "score": score if schema_ok else np.inf,
+                                   "metric": metric if schema_ok else "columns"} | extra)
     return rows
 
 
-def score_ours(months: list[str], names: list[str], settings: list[dict], config: dict,
-               keep_metrics: bool = False) -> pd.DataFrame:
-    """Score all months under all settings, several months at a time."""
-    with ProcessPoolExecutor(config["experiments"]["workers"]) as pool:
-        jobs = [pool.submit(score_ours_month, m, names, settings, config, keep_metrics)
-                for m in months]
-        return pd.DataFrame([row for job in jobs for row in job.result()])
+_candidates: dict = {}
 
 
-def measure_ours(scores: pd.DataFrame, tau_q: float) -> dict:
-    """All headline numbers of one setting."""
+def load_candidates_cached(month: str, names: tuple[str, ...], config: dict) -> dict:
+    """Read the copies of a month once per process, because every setting uses them again."""
+    if (month, names) not in _candidates:
+        _candidates.clear()
+        _candidates[month, names] = load_candidates(month, list(names), config)
+    return _candidates[month, names]
+
+
+# ---------- tuning ----------
+
+def measure(method: str, scores: pd.DataFrame, setting: dict, config: dict) -> dict:
+    """All headline numbers of one method with one setting."""
+    limit = cut_off(method, setting, config)
     genuine, _ = split(scores)
     no_schema = scores[~scores["scenario"].isin(SCHEMA_CHANGES)]
-    alarms = genuine["score"] >= tau_q
+    alarms = genuine["score"] >= limit
+    review = alarms | (genuine["highest_c"] >= limit / 2) if method == "ours" else alarms
     return {
-        "paired_f1": paired_f1(scores, tau_q),
-        "paired_f1_without_schema_errors": paired_f1(no_schema, tau_q),
+        "paired_f1": round(paired_f1(scores, limit), 12),  # equal results must compare as equal
+        "paired_f1_without_schema_errors": paired_f1(no_schema, limit),
         "false_alarms": int(alarms.sum()),
-        "months_needing_review": int((alarms | (genuine["highest_c"] >= tau_q / 2)).sum()),
+        "reviews": int(review.sum()),
         "genuine_months": len(genuine),
         "average_precision": average_precision(scores),
         "average_precision_without_schema_errors": average_precision(no_schema),
     }
 
 
-def tune_ours(scores: pd.DataFrame, config: dict) -> pd.DataFrame:
-    """Every combination of the grid, best first.
+def part_for(method: str, scores: pd.DataFrame, setting: dict, config: dict) -> pd.DataFrame:
+    """The rows scored with this setting."""
+    for name in score_settings(method, config)[0]:
+        scores = scores[scores[name] == setting[name]]
+    return scores
 
-    Order: paired F1, then fewer false alarms, then the higher threshold. If combinations are
-    still equal, the one with the higher average precision comes first.
+
+def tune(method: str, scores: pd.DataFrame, config: dict) -> pd.DataFrame:
+    """Measure every combination of the grid, highest paired F1 first, and mark the chosen one.
+
+    Rule: among settings within f1_margin of the best paired F1, take the fewest reviews, then
+    fewer false alarms, then the higher threshold. If still equal, the higher average precision.
     """
+    described = config["experiments"]["methods"][method]
+    grid, threshold = described["grid"], described["threshold"]
     rows = []
-    for (k_spread, floor_scale), part in scores.groupby(["k_spread", "floor_scale"]):
-        for tau_q in config["experiments"]["grid_ours"]["tau_q"]:
-            rows.append({"k_spread": k_spread, "floor_scale": floor_scale, "tau_q": tau_q}
-                        | measure_ours(part, tau_q))
-    table = pd.DataFrame(rows)
-    table["paired_f1"] = table["paired_f1"].round(12)  # equal scores must compare as equal
-    order = ["paired_f1", "false_alarms", "tau_q", "average_precision"]
-    return table.sort_values(order, ascending=[False, True, False, False]).reset_index(drop=True)
+    for values in product(*grid.values()):
+        setting = dict(zip(grid, values))
+        rows.append(setting | measure(method, part_for(method, scores, setting, config), setting, config))
+    table = pd.DataFrame(rows).sort_values(
+        ["paired_f1", "false_alarms", threshold, "average_precision"],
+        ascending=[False, True, False, False]).reset_index(drop=True)
+    margin = config["experiments"]["f1_margin"]
+    table["within_margin"] = table["paired_f1"] >= table["paired_f1"].max() - margin - 1e-12
+    order = table[table["within_margin"]].sort_values(
+        ["reviews", "false_alarms", threshold, "average_precision"], ascending=[True, True, False, False])
+    table["chosen"] = table.index == order.index[0]
+    return table
 
 
-def edge_check(chosen: dict, grid: dict) -> pd.DataFrame:
+def edge_check(chosen: dict, grid: dict) -> list[dict]:
     """Whether each chosen value is the lowest or highest value of its grid."""
-    return pd.DataFrame([
-        {"setting": name, "chosen": chosen[name], "grid": " ".join(map(str, values)),
-         "edge": {min(values): "lowest", max(values): "highest"}.get(chosen[name], "no")}
-        for name, values in grid.items()])
+    return [{"setting": name, "chosen": chosen[name], "grid": " ".join(map(str, values)),
+             "edge": {min(values): "lowest", max(values): "highest"}.get(chosen[name], "no")}
+            for name, values in grid.items()]
 
 
 def explain_misses(detailed: pd.DataFrame, tau_q: float) -> pd.DataFrame:
@@ -202,49 +256,76 @@ def summarise_misses(misses: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"missed": grouped.size(), "usual_metric": usual}).join(values.median())
 
 
+def score_all(method: str, months: list[str], names: list[str], config: dict,
+              pool: ProcessPoolExecutor) -> list:
+    """Start scoring all months with one method. Returns the running jobs."""
+    settings = score_settings(method, config)
+    return [pool.submit(score_method_month, method, m, names, settings, config) for m in months]
+
+
+def genuine_table(scores: pd.DataFrame, method: str, setting: dict, config: dict) -> pd.DataFrame:
+    """Score, decision and responsible metric for each genuine month."""
+    limit = cut_off(method, setting, config)
+    genuine = split(scores)[0].copy()
+    warned = genuine["highest_c"] >= limit / 2 if method == "ours" else False
+    genuine["decision"] = np.select([genuine["score"] >= limit, warned], ["QUARANTINE", "WARN"], "ACCEPT")
+    genuine["threshold"] = round(limit, 6)  # hides the tiny step that turns ">" into ">="
+    return genuine[["month", "decision", "score", "threshold", "metric"]]
+
+
 def main(quick: bool = False) -> None:
-    """Tune our method on 2024 and save every table. Does not freeze the settings."""
+    """Tune every method on 2024 and save every table. Does not freeze the settings."""
     config = load_config()
     prefix = "quick_" if quick else ""
     tables = ROOT / config["paths"]["tables"]
     months, names = experiment_scope("tuning", config, quick)
-    grid = config["experiments"]["grid_ours"]
-    pairs = [{"k_spread": k, "floor_scale": f} for k, f in product(grid["k_spread"], grid["floor_scale"])]
+    methods = config["experiments"]["methods"]
+    with ProcessPoolExecutor(config["experiments"]["workers"]) as pool:
+        jobs = {method: score_all(method, months, names, config, pool) for method in methods}
+        scores = {method: pd.DataFrame([row for job in running for row in job.result()])
+                  for method, running in jobs.items()}
 
-    scores = score_ours(months, names, pairs, config)
-    scores.to_csv(tables / f"{prefix}ours_2024_scores.csv", index=False)
-    tuning = tune_ours(scores, config)
-    tuning.to_csv(tables / f"{prefix}ours_2024_tuning.csv", index=False)
+    compared, recalls, flags, edges, chosen_settings = [], [], [], [], {}
+    for method, described in methods.items():
+        scores[method].to_csv(tables / f"{prefix}{method}_2024_scores.csv", index=False)
+        tuning = tune(method, scores[method], config)
+        tuning.to_csv(tables / f"{prefix}{method}_2024_tuning.csv", index=False)
+        grid = described["grid"]
+        chosen = {k: tuning.loc[tuning["chosen"], k].item() for k in grid}
+        chosen_settings[method] = chosen
+        edges += [{"method": method} | row for row in edge_check(chosen, grid)]
+        roles = {"start": described["start"], "chosen": chosen}
+        if "old_rule" in described:
+            roles["old_rule"] = described["old_rule"]
+        for role, setting in roles.items():
+            labels = {"method": method, "settings": role,
+                      "values": ", ".join(f"{k}={v:g}" for k, v in setting.items())}
+            part = part_for(method, scores[method], setting, config)
+            compared.append(labels | measure(method, part, setting, config))
+            recall = recall_by_scenario(part, cut_off(method, setting, config), config).reset_index()
+            recalls.append(recall.assign(method=method, settings=role))
+            flags.append(genuine_table(part, method, setting, config).assign(method=method, settings=role))
 
-    start = {name: config["detector"][name] for name in grid}
-    chosen = {name: tuning.loc[0, name].item() for name in grid}
-    edge_check(chosen, grid).to_csv(tables / f"{prefix}ours_2024_grid_edges.csv", index=False)
-    compared = {}
-    for label, setting in (("starting", start), ("tuned", chosen)):
-        same = (tuning[list(grid)] == pd.Series(setting)).all(axis=1)
-        compared[label] = tuning[same].iloc[0]
-    pd.DataFrame(compared).to_csv(tables / f"{prefix}ours_2024_comparison.csv", index_label="measure")
+    pd.DataFrame(compared).to_csv(tables / f"{prefix}comparison_2024.csv", index=False)
+    pd.DataFrame(edges).to_csv(tables / f"{prefix}grid_edges_2024.csv", index=False)
+    pd.concat(flags).to_csv(tables / f"{prefix}genuine_months_2024.csv", index=False)
+    recall = pd.concat(recalls)
+    recall.to_csv(tables / f"{prefix}recall_2024.csv", index=False)
+    for column in ("caught", "caught_other_months"):
+        wide = recall[recall["settings"] == "chosen"].pivot(index="scenario", columns="method", values=column)
+        wide = wide.loc[[n for n in scenarios(config) if n in wide.index], list(methods)]
+        wide.to_csv(tables / f"{prefix}recall_2024_chosen_{column}.csv")
+    (tables / f"{prefix}chosen_settings_2024.yaml").write_text(
+        yaml.safe_dump(chosen_settings, sort_keys=False))
 
-    pair = {name: chosen[name] for name in ("k_spread", "floor_scale")}
-    detailed = score_ours(months, names, [pair], config, keep_metrics=True)
-    for label, setting in (("starting", start), ("tuned", chosen)):
-        part = scores[(scores["k_spread"] == setting["k_spread"])
-                      & (scores["floor_scale"] == setting["floor_scale"])]
-        recall_by_scenario(part, setting["tau_q"], config).to_csv(
-            tables / f"{prefix}ours_2024_recall_{label}.csv")
-        genuine, _ = split(part)
-        genuine = genuine[["month", "score", "highest_c", "worst_metric", "scored_metrics"]].copy()
-        genuine["decision"] = np.select(
-            [genuine["score"] >= setting["tau_q"], genuine["highest_c"] >= setting["tau_q"] / 2],
-            ["QUARANTINE", "WARN"], "ACCEPT")
-        genuine.to_csv(tables / f"{prefix}ours_2024_genuine_{label}.csv", index=False)
+    chosen = chosen_settings["ours"]
+    pair = {k: v for k, v in chosen.items() if k != "tau_q"}
+    with ProcessPoolExecutor(config["experiments"]["workers"]) as pool:
+        jobs = [pool.submit(score_method_month, "ours", m, names, [pair], config, True) for m in months]
+        detailed = pd.DataFrame([row for job in jobs for row in job.result()])
     misses = explain_misses(detailed, chosen["tau_q"])
     misses.to_csv(tables / f"{prefix}ours_2024_misses.csv", index=False)
     summarise_misses(misses).to_csv(tables / f"{prefix}ours_2024_misses_summary.csv")
-    genuine, _ = split(detailed)
-    counted = pd.concat([m.loc[m["status"] == "scored", "kind"] for m in genuine["metrics"]])
-    counted = counted.rename_axis("metric").reset_index().groupby(["metric", "kind"]).size()
-    counted.rename("months_scored").to_csv(tables / f"{prefix}ours_2024_scored_metrics.csv")
     print(pd.DataFrame(compared).to_string())
 
 

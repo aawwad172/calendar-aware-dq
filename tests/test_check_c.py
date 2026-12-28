@@ -9,7 +9,7 @@ import pytest
 
 from experiments.corrupt import (copy_path, damaged_profile, days_to_drop, experiment_scope,
                                  load_original, scenarios)
-from experiments.evaluate import GENUINE, average_precision, paired_f1, score_ours_month
+from experiments.evaluate import GENUINE, average_precision, paired_f1, score_method_month, score_settings
 from steps.s1_load import ROOT, is_current, list_months, load_config, month_path, read_manifest
 from steps.s3_profile import load_profiles
 
@@ -77,6 +77,7 @@ def test_raw_files_are_unchanged():
     assert all(is_current(ROOT / name, entry) for name, entry in manifest.items())
 
 
-def test_2025_copies_cannot_be_scored():
+@pytest.mark.parametrize("method", CONFIG["experiments"]["methods"])
+def test_2025_copies_cannot_be_scored(method):
     with pytest.raises(PermissionError):
-        score_ours_month("2025-01", ["km_10"], [{"k_spread": 12, "floor_scale": 1.0}], CONFIG)
+        score_method_month(method, "2025-01", ["km_10"], score_settings(method, CONFIG), CONFIG)

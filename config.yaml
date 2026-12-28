@@ -6,6 +6,7 @@ paths:
   zones: data/raw/taxi_zone_lookup.csv
   profiles: results/profiles
   corrupted: results/profiles/corrupted
+  forecasts: results/profiles/prophet
   reports: results/reports
   tables: results/tables
   figures: results/figures
@@ -56,7 +57,35 @@ experiments:
   quick:
     months: 3
     scenarios: [null_fare_10, km_10, cents_01, duplicate_10, drop_column]
-  grid_ours:
-    k_spread: [3, 6, 12]
-    floor_scale: [0.25, 0.5, 1, 2]
-    tau_q: [2, 2.5, 3, 4, 5, 6, 8, 10, 15]
+  prophet_workers: 8
+  f1_margin: 0.01             # settings this close to the best paired F1 are treated as equally good
+  # For each method: the published or first settings, the grid, and which setting is the threshold
+  methods:
+    ours:
+      start: {k_spread: 12, floor_scale: 1, tau_q: 5}
+      old_rule: {k_spread: 3, floor_scale: 2, tau_q: 3}   # choice of the first rule, also reported
+      threshold: tau_q
+      grid:
+        k_spread: [3, 6, 12]
+        floor_scale: [0.25, 0.5, 1, 2]
+        tau_q: [2, 2.5, 3, 4, 5, 6, 8, 10, 15]
+    B0_rules:
+      start: {tolerance: 1.5}
+      threshold: tolerance    # quarantine when score > 1; the tolerance sets the limits
+      grid: {tolerance: [1.1, 1.25, 1.5, 2, 3, 5]}
+    B1_knn:
+      start: {threshold: 1}
+      threshold: threshold
+      grid: {threshold: [0.8, 1, 1.25, 1.5, 2, 3]}
+    B2_avh_simplified:
+      start: {floor_scale: 1, limit: 10}
+      threshold: limit
+      grid:
+        floor_scale: [0.25, 0.5, 1, 2]
+        limit: [2, 2.5, 3, 4, 5, 6, 8, 10, 15]
+    B3_prophet:
+      start: {floor_scale: 1, threshold: 1}
+      threshold: threshold
+      grid:
+        floor_scale: [0.25, 0.5, 1, 2]
+        threshold: [1, 1.5, 2, 3, 4, 5, 8]

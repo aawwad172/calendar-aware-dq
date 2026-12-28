@@ -1,0 +1,10 @@
+method,setting,chosen,grid,edge
+ours,k_spread,6.0,3 6 12,no
+ours,floor_scale,1.0,0.25 0.5 1 2,no
+ours,tau_q,4.0,2 2.5 3 4 5 6 8 10 15,no
+B0_rules,tolerance,2.0,1.1 1.25 1.5 2 3 5,no
+B1_knn,threshold,0.8,0.8 1 1.25 1.5 2 3,lowest
+B2_avh_simplified,floor_scale,0.25,0.25 0.5 1 2,lowest
+B2_avh_simplified,limit,4.0,2 2.5 3 4 5 6 8 10 15,no
+B3_prophet,floor_scale,0.5,0.25 0.5 1 2,no
+B3_prophet,threshold,3.0,1 1.5 2 3 4 5 8,no
