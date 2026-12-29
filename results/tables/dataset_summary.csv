@@ -1,0 +1,34 @@
+fact,value
+trip files,48
+rows 2022 to 2025,167858646
+rows 2022,39656098
+rows 2023,38310226
+rows 2024,41169720
+rows 2025,48722602
+smallest month,2022-01
+rows in smallest month,2463931
+largest month,2025-05
+rows in largest month,4591845
+smallest file MB,38.139949
+largest file MB,77.837865
+total size GB,2.773818293
+first download UTC,2026-12-27T23:48:56+00:00
+last download UTC,2026-12-27T23:58:44+00:00
+columns 2022,19
+columns 2023,19
+columns 2024,19
+columns 2025,20
+names that change in February 2023,Airport_fee airport_fee
+columns with a new exact type in February 2023,5
+taxi zones,265
+January 2024 rows,2964624
+January 2024 zero distance share,0.020363796555650904
+January 2024 negative fare share,0.012631618714548624
+January 2024 null passenger count share,0.04727817085741733
+first month of VendorID 7,2024-12
+trips of VendorID 7 in that month,230
+months with VendorID 5,9
+lowest total_mismatch share of all months,0.24367874610671633
+highest total_mismatch share of all months,0.38153233700487293
+"January 2024 total_mismatch share, VendorID 1, without payment type 0",0.9269063831598601
+"January 2024 total_mismatch share, VendorID 2, without payment type 0",0.0020693500561080823

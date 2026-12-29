@@ -26,3 +26,6 @@ __pycache__/
 .vscode/
 
 # results/ is NOT ignored: the plan requires tables and frozen settings to be committed
+
+# Private check of the paper against the results
+paper_check/

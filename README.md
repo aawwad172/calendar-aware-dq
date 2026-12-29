@@ -79,17 +79,47 @@ The tests of the experiment need the downloaded files and the damaged copies bel
 
 ## Reproduce the results
 
-| Step | Command | Time |
-| --- | --- | --- |
-| Build the damaged copies | `.venv/bin/python -m experiments.corrupt` | about 5 to 10 minutes |
-| Forecasts for the Prophet baseline | `.venv/bin/python -m experiments.baseline_prophet` | under 1 minute |
-| Tune every method on 2024 | `.venv/bin/python -m experiments.evaluate` | about 1 minute |
-| Test every method on 2025 | `.venv/bin/python -m experiments.final_test` | about 1 minute |
-| Ablation and persistent errors | `.venv/bin/python -m experiments.ablation` and `experiments.persistent` | about 1 minute |
-| Run times (run alone) | `.venv/bin/python -m experiments.runtime` | about 1 minute |
-| Figures and the tables below | `.venv/bin/python -m experiments.figures` and `experiments.readme_tables` | seconds |
+The settings are already chosen and stored in `results/tables/frozen_settings.yaml`. No step below changes them. Run the commands from this folder, in this order, after the install.
 
-`notebooks/2_experiments.ipynb` runs all of this except the run times. Add `--quick` to `corrupt` or `evaluate` for a short trial.
+**1. Get the data and check it.** The second command compares your files with ours by checksum, a fingerprint of a file. If the city has replaced a file since, it is named here and your numbers can differ.
+
+```bash
+.venv/bin/python -m steps.s1_load
+.venv/bin/python -m tests.check_data
+```
+
+**2. Remove the stored results of slow steps.** The repository includes them, and the code reuses what it finds. Skip this step for a quick rerun. Do it to rebuild everything from the raw files.
+
+```bash
+find results/profiles -name '*.json' -delete
+```
+
+**3. Rebuild everything.**
+
+```bash
+.venv/bin/python -m steps.s3_profile               # one row of numbers per month
+.venv/bin/python -m steps.pipeline                 # a decision and a report per month
+.venv/bin/python -m experiments.corrupt            # 840 damaged copies, the slowest step
+.venv/bin/python -m experiments.baseline_prophet   # forecasts for the Prophet baseline
+.venv/bin/python -m experiments.evaluate           # tune every method on 2024
+.venv/bin/python -m experiments.final_test         # main table: every method on 2025
+.venv/bin/python -m experiments.ablation
+.venv/bin/python -m experiments.persistent
+.venv/bin/python -m experiments.questions_2024
+.venv/bin/python -m experiments.dataset_tables     # facts about the data
+.venv/bin/python -m experiments.figures
+.venv/bin/python -m experiments.readme_tables      # fills the tables below
+```
+
+**4. Compare with our results.** This lists every table, report and README number that changed. No output means all are the same.
+
+```bash
+git status --short README.md results/tables results/reports
+```
+
+The main table is `results/tables/main_comparison.csv`. Step 3 has taken from about 15 minutes to 3 hours on the same laptop, so keep the computer awake and plugged in. The download comes on top. On another kind of computer the last digits of the Prophet numbers may differ.
+
+Optional: `.venv/bin/python -m experiments.runtime` measures run times. It works only on a Mac, should run alone, and replaces our times with yours. `notebooks/2_experiments.ipynb` shows the experiments with their output. `.venv/bin/python -m tests.check_d` runs both notebooks in a fresh environment.
 
 **How the test is kept fair.** Good months are real files. Damaged months are copies that we damaged in 35 ways, for example by emptying 10% of the fares. Every method was tuned on 2024 with the same rule. The settings were then frozen in `results/tables/frozen_settings.yaml` before any 2025 month was scored.
 
@@ -188,5 +218,11 @@ Scoring times include reading the history and use no stored results. Files: `run
 | `config.yaml`, `metrics.yaml`, `registry.yaml` | Settings, list of metrics, known changes |
 | `events.yaml` | Months with real events, used only to judge results |
 | `results/` | Profiles, reports, tables and figures |
-| `data/` | Downloaded files, not in git |
+| `data/` | Downloaded files, not in git. Checksums are in `results/tables/data_manifest.csv` |
 | `PLAN.md`, `DECISIONS.md` | The design, and every change to it with its reason |
+
+`CLAUDE.md` and `PLAN.md` show how AI was used in this project.
+
+## Licence
+
+Our code is under the MIT licence, see `LICENSE`. The licence covers our code only. The taxi data belongs to its source, the New York City Taxi and Limousine Commission, and is not included here.

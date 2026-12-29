@@ -16,6 +16,7 @@ The full design is in `PLAN.md`; deviations are in `DECISIONS.md`.
 - Tune and compare all methods on 2024: `.venv/bin/python -m experiments.evaluate` (about 1 minute; add `--quick` for 3 months, 5 scenarios)
 - Check C: `.venv/bin/python -m tests.save_results test_check_c check_c`
 - 2025 test: `.venv/bin/python -m experiments.final_test`, then `experiments.ablation`, `experiments.persistent`, `experiments.runtime` (run alone), `experiments.figures`, `experiments.readme_tables`
+- Facts about the data: `.venv/bin/python -m experiments.dataset_tables`; compare downloads with ours: `.venv/bin/python -m tests.check_data`
 - Check D (fresh environment, both notebooks): `.venv/bin/python -m tests.check_d`
 
 Python comes from pyenv (`.python-version`). Never install Python globally.
@@ -38,6 +39,7 @@ Python comes from pyenv (`.python-version`). Never install Python globally.
 - `experiments/final_test.py` main 2025 tables; `ablation.py`, `persistent.py`, `runtime.py`
 - `experiments/figures.py` four figures; `readme_tables.py` fills the README blocks
 - `experiments/freeze.py` write `frozen_settings.yaml` once; `--add NAME` adds a new method only
+- `experiments/dataset_tables.py` facts about the data and monthly shares used in the paper
 - `experiments/questions_2024.py` answers three questions about the 2024 data
 - `notebooks/1_pipeline.ipynb` runs the pipeline; `notebooks/2_experiments.ipynb` runs the experiments
 - `tests/` pytest tests, no internet needed
