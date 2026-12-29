@@ -64,7 +64,10 @@ You need a Mac or Linux computer, about 3 GB of free disk space, and [pyenv](htt
 pyenv install -s                 # the version in .python-version, if missing
 ~/.pyenv/versions/$(cat .python-version)/bin/python -m venv .venv
 .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m ipykernel install --user --name taxi-dq --display-name "Python (taxi-dq)"
 ```
+
+The last line makes this environment available to the notebooks under the name "Python (taxi-dq)".
 
 ## Run
 
@@ -122,6 +125,17 @@ The main table is `results/tables/main_comparison.csv`. Step 3 has taken from ab
 Optional: `.venv/bin/python -m experiments.runtime` measures run times. It works only on a Mac, should run alone, and replaces our times with yours. `notebooks/2_experiments.ipynb` shows the experiments with their output. `.venv/bin/python -m tests.check_d` runs both notebooks in a fresh environment.
 
 **How the test is kept fair.** Good months are real files. Damaged months are copies that we damaged in 35 ways, for example by emptying 10% of the fares. Every method was tuned on 2024 with the same rule. The settings were then frozen in `results/tables/frozen_settings.yaml` before any 2025 month was scored.
+
+## Live demo
+
+`notebooks/demo.ipynb` tells the whole story in 11 short sections. It runs in under a minute, and you can damage a month yourself in section 6. It needs the downloaded files, uses the frozen settings and writes no result file.
+
+1. Install the Python and Jupyter extensions of VS Code. It suggests them when you open this folder.
+2. Open this **folder** in VS Code, then open `notebooks/demo.ipynb`.
+3. At the top right, check that the kernel is **Python (taxi-dq)**. If not, click it and choose *Jupyter Kernel*, then *Python (taxi-dq)*.
+4. Run the first cell. It must print `READY`.
+
+`notebooks/demo.html` is a saved copy with all outputs. It opens in any browser, without internet or Python.
 
 ## Results on 2025
 
@@ -213,7 +227,7 @@ Scoring times include reading the history and use no stored results. Files: `run
 | --- | --- |
 | `steps/` | The pipeline, one file per step |
 | `experiments/` | Damaged copies, other methods, evaluation, figures |
-| `notebooks/` | Run everything and show the results |
+| `notebooks/` | Run everything and show the results. `demo.ipynb` is for a live presentation |
 | `tests/` | Automatic checks |
 | `config.yaml`, `metrics.yaml`, `registry.yaml` | Settings, list of metrics, known changes |
 | `events.yaml` | Months with real events, used only to judge results |

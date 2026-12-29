@@ -29,6 +29,8 @@ def main() -> int:
         subprocess.run([sys.executable, "-m", "venv", str(python.parent.parent)], check=True)
         subprocess.run([python, "-m", "pip", "install", "-q", "-r", str(ROOT / "requirements.txt")], check=True)
         running = {name: subprocess.Popen([python, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute",
+                                           # The fresh environment, not the registered taxi-dq kernel
+                                           "--ExecutePreprocessor.kernel_name=python3",
                                            "--inplace", str(ROOT / "notebooks" / f"{name}.ipynb")],
                                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
                    for name in NOTEBOOKS}

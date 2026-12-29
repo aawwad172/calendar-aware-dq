@@ -23,7 +23,9 @@ __pycache__/
 # macOS and editors
 .DS_Store
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # results/ is NOT ignored: the plan requires tables and frozen settings to be committed
 

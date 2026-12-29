@@ -17,6 +17,7 @@ The full design is in `PLAN.md`; deviations are in `DECISIONS.md`.
 - Check C: `.venv/bin/python -m tests.save_results test_check_c check_c`
 - 2025 test: `.venv/bin/python -m experiments.final_test`, then `experiments.ablation`, `experiments.persistent`, `experiments.runtime` (run alone), `experiments.figures`, `experiments.readme_tables`
 - Facts about the data: `.venv/bin/python -m experiments.dataset_tables`; compare downloads with ours: `.venv/bin/python -m tests.check_data`
+- Demo: `.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/demo.ipynb`, then `--to html` (all notebooks use the kernel `taxi-dq`, see README "Install")
 - Check D (fresh environment, both notebooks): `.venv/bin/python -m tests.check_d`
 
 Python comes from pyenv (`.python-version`). Never install Python globally.
@@ -42,6 +43,7 @@ Python comes from pyenv (`.python-version`). Never install Python globally.
 - `experiments/dataset_tables.py` facts about the data and monthly shares used in the paper
 - `experiments/questions_2024.py` answers three questions about the 2024 data
 - `notebooks/1_pipeline.ipynb` runs the pipeline; `notebooks/2_experiments.ipynb` runs the experiments
+- `notebooks/demo.ipynb` live presentation, backup in `demo.html`; its helpers are in `experiments/demo.py`, which writes no file
 - `tests/` pytest tests, no internet needed
 
 Planned files are listed in `PLAN.md` section 2.
